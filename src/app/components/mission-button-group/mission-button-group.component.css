@@ -1,0 +1,117 @@
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttons{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Mission Buttons */
+.mission-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #0D497E 50%, #02023B 100%);
+    color: white;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    background: #02023b;
+    box-shadow: 5px 5px 10px 0px #6060c680 inset;
+    box-shadow: -5px -5px 10px 0px #000000 inset;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border 0.3s ease;
+}
+
+/* Selected Button State */
+.mission-btn.selected {
+    background: #3434A8E5;  /* Solid color for selected button */
+    border: 5px solid #D4A200;  /* Gold border for selected button */
+    box-shadow: 5px 5px 10px 0px #6060c680 inset, -5px -5px 10px 0px #000000 inset; /* Combined box-shadow */
+}
+
+/* Icon styling */
+.mission-btn .icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: -6px;
+}
+
+/* Button label styling */
+.mission-btn .name {
+    margin-top: 5px;
+    font-family: "Exo2";
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* Custom Button Colors for each type */
+.current-mission {
+    background: #12004B;
+    border-radius: 50%;
+    border: 5px solid #5F5F5F;
+    height: 100px;
+    width: 100px;
+}
+
+.upcoming-mission {
+    background: #12004B;
+    border-radius: 50%;
+    border: 5px solid #5F5F5F;
+    height: 100px;
+    width: 100px;
+}
+
+.my-journey {
+    background: #12004B;
+    border-radius: 50%;
+    border: 5px solid #5F5F5F;
+    height: 100px;
+    width: 100px;
+}
+
+
+@media screen and (max-height: 537px) {
+    /* .child{
+        gap: 0;
+    } */
+     .buttons{
+        gap: 10px;
+     }
+     .mission-btn, .current-mission, .upcoming-mission, .my-journey {
+        width: 80px;
+        height: 80px;
+     }
+
+
+     
+}
+
+@media screen and (max-width: 950px) {
+    .button-container {
+        gap: 10px;
+    }
+    .mission-btn, .current-mission, .upcoming-mission, .my-journey {
+        width: 80px;
+        height: 80px;
+    }
+    .mission-btn .icon {
+        width: 30px;
+        height: 30px;
+    }
+    .mission-btn .name {
+        font-size: 10px;
+    }
+}

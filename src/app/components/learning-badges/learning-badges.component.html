@@ -1,0 +1,135 @@
+<!-- Header Section -->
+<div class="main" id="main-container">
+  <div class="header" id="header-container">
+    <div class="header-text" id="header-text-container">
+      Completed Missions
+      </div>
+      
+    <div class="filter-container" id="filter-container">
+      <select id="filter-select" (change)="applyFilter($event)">
+        <option value="learning badges">Learning Badges</option>
+        <option value="earning badges">Earning Badges</option>
+        <option value="contribution badges">Contribution Badges</option>
+      </select>
+    </div>
+  </div>
+
+ <!-- loading section -->
+   <div *ngIf="isLoading"><app-loader></app-loader></div>
+
+
+  <div class="index-alignment" id="index-alignment">
+    <div
+      class="silver-background"
+      id="silver-background"
+      *ngIf="completedBadges.length > 0 && !isRewardDetailsVisible && showBadgeDetails && !isLoading"
+    >
+      <!-- Background circle image -->
+      <img src="/assets/badgebackground.png" class="back-img" id="background-image" alt="Badge Background" />
+
+      <div class="badge-code" id="badge-code">
+        <p>{{ completedBadges[activeIndex]?.bcode }}</p>
+      </div>
+
+      <div class="time" id="time-container">
+        <p class="date" id="badge-date">
+          Completed At:
+          {{ completedBadges[activeIndex]?.unlocked_at | date : "dd MMM yyyy" }}
+        </p>
+      </div>
+
+      <div class="badge-name" id="badge-name">
+        <p>{{ completedBadges[activeIndex]?.bname }}</p>
+      </div>
+
+      <!-- Puzzle Pieces for Completed Badges -->
+      <ng-container *ngIf="getPuzzlePiecesForActiveImage() as activeData">
+        <div [ngStyle]="gridStyles" id="puzzle-grid">
+          <div
+            *ngFor="let piece of activeData.pieces; let i = index"
+            class="puzzle-piece"
+            [id]="'puzzle-piece-' + i"
+          >
+            <img
+              *ngIf="piece && !piece.isPlaced"
+              [src]="piece.src"
+              alt="puzzle-piece"
+              class="piece-image"
+              [ngClass]="{
+                colored: !piece.isTransparent,
+                transparent: piece.isTransparent
+              }"
+              [id]="'piece-image-' + i"
+            />
+          </div>
+
+
+          <div class="journey-container" id="journey-container">
+              <div class="progressbar"></div>
+              <p>100% Completed</p>
+            <button
+              class="journey-button1"
+              id="view-journey-button"
+              (click)="navigateToJourney(completedBadges[activeIndex]?.bid)"
+            >
+              View my journey
+            </button>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Navigation Arrows -->
+      <button
+        id="right-arrow"
+        class="rotate-button-next"
+        *ngIf="completedBadges.length > 1"
+        (click)="onNextClick()"
+      >
+        <img src="/assets/arrow-right.png" alt="Next Arrow" />
+      </button>
+
+      <button
+        id="left-arrow"
+        class="rotate-button-back"
+        *ngIf="completedBadges.length > 1"
+        (click)="onBackClick()"
+      >
+        <img src="/assets/arrow-left.png" alt="Previous Arrow" />
+      </button>
+    </div>
+
+    <div
+      class="indexing-class"
+      id="badge-index-indicator"
+       *ngIf="completedBadges.length > 0 && !isRewardDetailsVisible && showBadgeDetails && !isLoading"
+    >
+      <p>{{ activeIndex + 1 }}/{{ completedBadges.length }}</p>
+    </div>
+  </div>
+
+  <!-- Show a message when no completed badges exist -->
+  <div
+    class="badge-message"
+    id="badge-empty-message"
+    *ngIf="(completedBadges.length === 0 || !showBadgeDetails) && !isLoading"
+  >
+    <p class="no-badge-message" id="no-badge-text">No badges are available.</p>
+  </div>
+
+  <!-- Footer placeholder for spacing -->
+  <div
+    class="footer"
+    id="badge-footer"
+    *ngIf="completedBadges.length > 0 && !isRewardDetailsVisible && showBadgeDetails"
+  ></div>
+
+  <!-- Badge Journey Popup -->
+  <!-- <div class="showMyjourney" id="popup-container" *ngIf="isPopupActive">
+    <app-badge-details-popup
+      [badge]="completedBadges[activeIndex]"
+      [uid]="latestUid"
+      [quests]="medalQuests"
+      (close)="isPopupActive = false"
+    ></app-badge-details-popup>
+  </div> -->
+</div>

@@ -1,0 +1,27 @@
+<div class="smiley" id="smiley-id">
+
+
+<div class="smiley-container" id="smiley-container">
+  <div 
+    class="smiley-meter" 
+    *ngFor="let i of [0, 1, 2]; let index = index"
+    [class.highlighted]="isColoredSmiley(index)"
+    [id]="'smiley-meter-' + index"
+  >
+    <img 
+      [src]="'/assets/ColoredSmiley' + (index + 1) + '.png'"
+      [class.transparent]="!isColoredSmiley(index)" 
+      alt="Smiley"
+      [id]="'smiley-img-' + index"
+    />
+  </div>
+</div>
+
+<div class="smileytext-container" id="smileytext-container">
+  <p class="smiley-text" id="smiley-text">{{ highlightedText }}</p>
+</div>
+
+</div>
+
+<!-- <h1 style=" color: #ffff;position:absolute; z-index: 10000;"> hello world </h1> -->
+

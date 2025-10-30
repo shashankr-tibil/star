@@ -1,0 +1,89 @@
+<div class="popup-overlay" id="popup-overlay">
+  <div class="popup-content" id="popup-content">
+    <div class="popup-header" id="popup-header">
+      <button class="close-btn" (click)="close()" id="popup-close-btn">×</button>
+    </div>
+
+    <div class="popup-body" id="popup-body">
+      <div class="heading-container" id="heading-container">
+        <div class="heading" *ngIf="isEditProfileVisible" id="edit-heading">
+          <img class="edit-icon2" src="assets/edit.png" alt="edit-icon" id="edit-icon-img" />
+          <p id="edit-profile-text">Edit Your Profile</p>
+        </div>
+        <div class="heading" *ngIf="!isEditProfileVisible" id="profile-heading">
+          <p id="profile-title-text">Profile</p>
+        </div>
+        <div
+          *ngIf="!isEditProfileVisible"
+          class="edit-image"
+          id="edit-image-button"
+          (click)="openEditProfilePopup()"
+        >
+          <img class="edit-icon" src="assets/edit.png" alt="edit-icon" id="edit-icon-inline" />
+        </div>
+      </div>
+
+      <div class="profile-picture" id="profile-picture">
+        <img
+          [src]="profileImage ? profileImage : '/assets/cosmonaut.png'"
+          alt="Profile Picture"
+          id="profile-img"
+        />
+      </div>
+
+      <div class="profile-info" id="profile-info">
+        <p class="employee_id" id="employee-name">
+          {{ profileData?.name || "Name not available" }}
+        </p>
+      </div>
+
+      <div class="profile-details" id="profile-details">
+        <p id="email-text">
+          <strong>{{ profileData?.email || "Email not available" }}</strong>
+        </p>
+        <p id="department-text">
+          <span class="icon"
+            ><img src="assets/briefcase.png" alt="briefcase" id="briefcase-icon"
+          /></span>
+          {{ "Solution Trainee" }}
+        </p>
+        <p id="project-text">
+          <span class="icon"
+            ><img src="assets/startup.png" alt="startup" id="startup-icon"
+          /></span>
+          {{ profileData?.project || "Project not available" }}
+        </p>
+      </div>
+
+      <!-- Avatar Selection Popup -->
+      <div *ngIf="isEditProfileVisible" class="avatar-popup" id="avatar-popup">
+        <h3 id="avatar-popup-title">Select an Avatar</h3>
+        <div class="avatar-list" id="avatar-list">
+          <img
+            *ngFor="let avatar of avatarList; let i = index"
+            [src]="avatar"
+            (click)="selectAvatar(avatar)"
+            [class.selected]="avatar === selectedAvatar"
+            [id]="'avatar-img-' + i"
+          />
+          <div class="avatar-upload" (click)="triggerFileInput()" id="avatar-upload">
+            <span class="plus-icon" id="plus-icon">+</span>
+          </div>
+        </div>
+        <input
+          #fileInput
+          type="file"
+          (change)="onFileUpload($event)"
+          accept="image/*"
+          hidden
+          id="avatar-file-input"
+        />
+        <div class="avatar-popup-buttons" id="avatar-popup-buttons">
+         
+          <button class="close2-btn" (click)="closeEditProfilePopup()" id="close-avatar-btn">Close</button>
+           <button class="save-btn" (click)="saveAvatar()" id="save-avatar-btn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

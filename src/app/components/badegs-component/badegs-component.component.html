@@ -1,0 +1,41 @@
+<!-- <app-learning-badges *ngIf="isRewardDetailsVisible"></app-learning-badges>  -->
+
+<div class="section-1" id="section-1">
+  <div id="reward-container">
+    <img
+      title="Learning Badges"
+      class="reward"
+      id="reward-img"
+      src="assets/Reward.png"
+      alt="reward"
+      (click)="showLearningBadge()"
+    />
+    <div class="reward-count" id="reward-count">
+        {{ completedBadgeCount }} / {{ totalBadgesCount }}
+    </div>
+  </div>
+  <div id="medal-container">
+    <img
+      class="medal"
+      id="medal-img"
+      src="assets/Medal.png"
+      alt="Medal"
+    />
+    <div class="medal-count" id="medal-count">
+      0/0
+    </div>
+  </div>
+  <div id="shield-container">
+    <img
+      class="shield"
+      id="shield-img"
+      src="assets/Shield.png"
+      alt="Shield"
+    />
+    <div class="shield-count" id="shield-count">
+      0/0
+    </div>
+  </div>
+</div>
+
+

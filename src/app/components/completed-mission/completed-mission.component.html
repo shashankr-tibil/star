@@ -1,0 +1,242 @@
+<div *ngIf="showCertificatePopUp" class="overlayforcertificatepopup"  >
+   <div  class="certificatePopUp" >
+   <div class="certificatePopupHeader">
+    <h3>{{title}} </h3>
+     <div (click)="closeCertificatePopup()"  class="imagclose">
+       <img src="assets/x-button.png" alt="Close"  />
+    </div>
+   </div>
+    <img *ngIf="imageStatus" [src]="base64Data" alt="certificate" id="certificate-image">
+    <p  *ngIf="!imageStatus" style="color: #ffffff;font-size: 25px;">Image not found!</p>
+  </div>
+</div>
+
+<div *ngIf="showPopup1" class="popup-overlayer" id="popup-overlayer">
+  <div class="popup-container" id="popup-container">
+    <div class="popup-header" id="popup-title-name">
+      <h2 class="popup-title" id="popup-title">
+        {{ selectedQuestName || "Loading..." }}
+      </h2>
+        <img class="close-button" src="assets/x-button.png" alt="Close" (click)="close()" />
+      </div>
+    
+
+    <!-- <div class="header" > -->
+        <div class="totalNumberOfTasks"><span>Tasks &NonBreakingSpace; - &NonBreakingSpace; {{totalNumberOfTasks}} / {{totalNumberOfTasks}}</span></div>
+        
+    <!-- </div> -->
+    <div class="date"><div>Completion Date</div></div>
+
+    <div class="popup-body" id="popup-body">
+      <!-- <div class="topics-list" id="topics-list"> -->
+       
+          <div class="topic topic-item" id="topic" *ngFor="let task of tasksToShow">
+            <div
+              class="topic-box"
+              [ngClass]="{ 'assessment-topic': task.ttype === 'Assessment' }"
+              [id]="'topic-box-' + task.tid"
+            >
+              <div
+                class="topic-details"
+                [ngClass]="{
+                  'assessment-task': task.ttype === 'Assessment',
+                  'learning-task': task.ttype === 'Learning',
+                }"
+                [id]="'topic-details-' + task.tid"
+              >
+                <div class="task-title" [id]="'task-title-' + task.tid">
+                  <img
+                    [src]="
+                      task.ttype === 'Assessment'
+                        ? 'assets/assesment_task.png'
+                        : 'assets/learning_task.png'
+                    "
+                    alt="Task Icon"
+                  />
+                  <span>{{ task.tname }}</span>
+                </div>
+
+                <ng-container
+                  *ngIf="task.ttype === 'Assessment'; else learningTask"
+                >
+                 <div class="view-certificatebtn">
+                   <span
+                    class="assessment-btn"
+                    [id]="'assessment-btn-' + task.tid"
+                    (click)="setStatus(task.image,task.tname)"
+                  >
+                    Click Here to View Certificate
+                  </span>
+                 </div>
+                </ng-container>
+
+                <ng-template #learningTask>
+                  <div class="suggested-learning-container">
+                    <!-- <span class="label">suggested-learning :</span> -->
+                     <a
+                      class="link"
+                      [href]="task.tdetails"
+                      target="_blank"
+                      [id]="'learning-link-' + task.tid"
+                    >{{ task.tdetails }}</a>
+                  </div>
+                </ng-template>
+
+
+              </div>
+
+
+                <div class="coin-section" [id]="'coin-section-' + task.tid">
+                  <span class="task-level">Basic - 2 hours</span>
+                  <div class="coins-container">
+                    <div class="coin-box" [id]="'coin-box-' + task.tid">
+                    <img
+                      src="assets/StarCoin.png"
+                      alt="Coin Icon"
+                      class="coin-icon"
+                      [id]="'coin-icon-' + task.tid"
+                    />
+                    <span class="coin-value" [id]="'coin-value-' + task.tid">
+                      {{
+                        task.ttype === "assessment"
+                          ? getTotalCoins()
+                          : task.coins || 0
+                      }}
+                    </span>
+                  </div>
+                  </div>
+                </div>
+            </div>
+
+            <!-- completed date  -->
+            <div  [ngClass]="{
+                  'compltion-assesment-date': task.ttype === 'Assessment',
+                  'compltion-date': task.ttype === 'Learning'}" >{{ task.completed_date | date: 'dd/MM/yyyy' }}</div>
+          </div>
+
+      <!-- </div> -->
+    </div>
+  </div>
+</div>
+
+<div class="container" >
+  <div class="progress-container" id="progress-container">
+  <p class="progress-text" id="progress-text">
+    {{ getQuestCompletionStatus().completed }}/{{
+      getQuestCompletionStatus().total
+    }}
+    quest Completed
+  </p>
+  <div class="progressbar-conatiner">
+    <div class="progress-bar" id="progress-bar"></div>
+  <span id="progress-percentage">100%</span>
+  </div>
+
+  <div class="date-with-info" style="color: #fff;">
+  <span>Completed on {{ QuestcompletedDate | date: 'dd/MM/yyyy' }}</span>
+  <img (click)="infoPopUp()" src="assets/info.png" alt="info-image" id="info">
+</div>
+
+
+</div>
+
+<div *ngIf="isLoading" class="loader"><app-loader></app-loader></div>
+
+
+
+
+
+
+
+<div
+  class="silver-background"
+  id="puzzle-background"
+>
+
+
+
+  <div [ngStyle]="gridStyles" id="puzzle-grid">
+    <div
+      *ngFor="let piece of puzzlePieces; let i = index"
+      class="puzzle-piece"
+      [id]="'puzzle-piece-' + i"
+      (click)="onPuzzlePieceClick(piece)"
+      (mouseover)="onMouseEnter($event,piece,i)"
+      (mouseout)="onMouseLeave()"
+    >
+      <img
+        *ngIf="piece && !piece.isPlaced"
+        [src]="piece.src"
+        alt="puzzle-piece"
+        class="piece-image"
+        [ngClass]="{ colored: !piece.isTransparent }"
+        [id]="'piece-image-' + i"
+      />
+    </div>
+  </div>
+
+ 
+</div>
+
+<div class="badges-name" id="badges-name">
+  <p id="badges-name-text">{{ badge[0].bname || "Loading..." }} </p>
+</div>
+</div>
+
+ <div class="back-button-container" id="back-button-container">
+    <button
+      class="back-button"
+      id="back-button"
+      (click)="navigateBack()"
+    >
+      <img src="assets/back.png" alt="Back" class="back-icon" id="back-icon" />
+    </button>
+  </div>
+
+
+
+<div *ngIf="hoveredItem"
+    style="
+      background-color: #1816166b;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      position: fixed;
+      pointer-events: none;
+      "
+>
+
+<p *ngIf="hoveredItem"
+    [style.position]="'fixed'"
+   [style.top.px]="popupY"
+   [style.left.px]="popupX"
+   style="
+     background-color: rgb(5, 8, 50);
+     padding: 1rem;
+     color: rgb(245, 240, 240);
+     text-align: center;
+     z-index: 1000;
+     width:200px;
+     text-align: center;
+     pointer-events: none;
+     transition: opacity 0.1s ease;">
+    {{ hoveredItem }}
+
+</p>
+
+</div>
+
+ <div class="showMyjourney" id="popup-container" *ngIf="isPopupActive">
+    <app-badge-details-popup
+      [badge]="currentBadgeData"
+      [uid]="uid"
+      [quests]="medalQuests"
+      (close)="isPopupActive = false"
+      [journeyType]="completed_mission"
+    ></app-badge-details-popup>
+  </div>
+
+
+

@@ -1,0 +1,43 @@
+<div class="notification-popup" id="notification-popup">
+  <div class="header" id="notification-header">
+    <div class="header-left" id="notification-header-left">
+      <img src="/assets/notification-bell.png" alt="Notifications" class="bell-icon" id="bell-icon" />
+      <span id="notification-title">Notifications</span>
+    </div>
+    <!-- <button class="close-btn" (click)="closePopup()" id="close-notification-btn">&#10006;</button> -->
+     <button class="close-btn" id="close-notification-btn" (click)="closePopup()">
+          <img src="assets/x-button.png" alt="Close" />
+        </button>
+  </div>
+
+  <div class="notifications-list" id="notifications-list">
+    <div *ngIf="notifications.length > 0; else noNotifications">
+      <div 
+        *ngFor="let notification of notifications; let i = index" 
+        class="notification-item"
+        [id]="'notification-item-' + i"
+      >
+        <img 
+          [src]="notification.icon" 
+          alt="icon" 
+          class="notification-icon" 
+          [id]="'notification-icon-' + i"
+        />
+        <div class="notification-text" [id]="'notification-text-' + i">
+          <p class="message" [id]="'notification-message-' + i">{{ notification.message }}</p>
+          <p class="time" [id]="'notification-time-' + i">{{ notification.time }}</p>
+        </div>
+        <a 
+          [href]="notification.link" 
+          class="external-link" 
+          [id]="'notification-link-' + i"
+        >
+          &#x2197;
+        </a>
+      </div>
+    </div>
+    <ng-template #noNotifications>
+      <div class="no-notifications" id="no-notifications">No notifications</div>
+    </ng-template>
+  </div>
+</div>

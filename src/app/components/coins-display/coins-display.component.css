@@ -1,0 +1,98 @@
+.footer {
+  position: relative;
+  /* transform: translateZ(0); */
+  z-index: 1000;
+  display: flex;
+  /* background-color: red; */
+  width: 30vw;
+  justify-content: space-between;
+  /* padding-left: 10px; */
+  left: 20px;
+}
+
+#learning-container{
+  display: flex;
+  /* background-color: green; */
+  gap: 0.2rem;
+}
+#learning-container img{
+  height: 39px;
+  width: 39px;
+}
+.learn-count{
+  border: 1px solid #AD7FDD;
+  font-family: "Exo 2";
+  font-weight: 700;
+  font-size: 14px;
+  color:#AD7FDD;
+  background-color: #AD7FDD33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 39px;
+  border-radius: 30px;
+}
+#earning-container{
+  display: flex;
+  /* background-color: blue; */
+  gap: 0.2rem;
+}
+#earning-container img{
+  height: 39px;
+  width: 39px;
+}
+.earn-count{
+  border: 1px solid #CF4E8D;
+  font-family: "Exo 2";
+  font-weight: 700;
+  font-size: 14px;
+  color:#CF4E8D;
+  background-color: #CF4E8D33;
+  display: flex;  
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 39px;
+  border-radius: 30px;
+}
+#contribution-container{
+  display: flex;
+  /* background-color: yellow; */
+  gap: 0.2rem;
+}
+#contribution-container img{
+  height: 39px;
+  width: 39px;
+}
+.contri-count{
+  border: 1px solid #3CAF91;
+  font-family: "Exo 2";
+  font-weight: 700;
+  font-size: 14px;
+  color: #3CAF91;
+  background-color: #3CAF9133;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 39px;
+  border-radius: 30px;
+}
+
+@media screen and (max-width: 1024px) {
+  .footer {
+    /* margin-left: -10px; */
+    /* padding-right: 30px; */
+    left: 6%;
+  }
+  .learn-count, .earn-count, .contri-count{
+    width: 50px;
+    height: 30px;
+    font-size: 12px;
+  }
+  #learning-container img, #earning-container img, #contribution-container img{
+    height: 30px;
+    width: 30px;
+  }
+}

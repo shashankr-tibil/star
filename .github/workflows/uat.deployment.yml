@@ -1,0 +1,59 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - uat
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Clone Repository
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          BRANCH_NAME: uat
+        run: |
+          git clone -b $BRANCH_NAME https://x-access-token:$ACCESS_TOKEN@github.com/tibil-it/Starapp-frontend.git
+          cd Starapp-frontend
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: Starapp-frontend
+        run: npm install
+
+      - name: Extract env values from environment.uat.ts
+        working-directory: Starapp-frontend
+        run: |
+          node parse-env-uat.js >> $GITHUB_ENV
+          echo "✅ Extracted env vars:"
+          cat $GITHUB_ENV
+
+      - name: Build Angular Project
+        working-directory: Starapp-frontend
+        run: npm run build -- --configuration=uat
+
+      - name: Check Build Output
+        working-directory: Starapp-frontend
+        run: |
+          ls -l dist/star-app
+          ls -l dist/star-app/browser
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools@12.4.5
+
+      - name: Deploy to Firebase
+        working-directory: Starapp-frontend
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          ls -l firebase.json
+          firebase deploy --project starapp-frontend --token "$FIREBASE_TOKEN"

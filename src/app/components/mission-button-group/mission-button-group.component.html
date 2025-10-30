@@ -1,0 +1,43 @@
+<div class="button-container" id="button-container">
+ <div class="buttons">
+   <button
+    class="mission-btn current-mission"
+    id="btn-home"
+    [ngClass]="{ selected: isHomeClickSelected }"
+    (click)="onHomeClick()"
+  >
+    <img src="/assets/home.png" alt="Home Icon" class="icon" id="icon-home" />
+    <span class="name" id="name-home">Home</span>
+  </button>
+
+  <button
+    class="mission-btn current-mission"
+    id="btn-current-mission"
+    [ngClass]="{ selected: isCurrentMissionSelected }"
+    (click)="onCurrentMissionClick()"
+  >
+    <img src="/assets/rocket.png" alt="Rocket Icon" class="icon" id="icon-current-mission" />
+    <span class="name" id="name-current-mission">Current <br />Mission</span>
+  </button>
+
+  <button
+    class="mission-btn upcoming-mission"
+    id="btn-upcoming-mission"
+    [ngClass]="{ selected: isUpcomingMissionSelected }"
+    (click)="onUpcomingMissionClick()"
+  >
+    <img src="/assets/telescope.png" alt="Telescope Icon" class="icon" id="icon-upcoming-mission" />
+    <span class="name" id="name-upcoming-mission">Upcoming Mission</span>
+  </button>
+
+  <button
+    class="mission-btn my-journey"
+    id="btn-my-journey"
+    [ngClass]="{ selected: isMyJourneySelected }"
+    (click)="onCompletedMissionClick()"
+  >
+    <img src="/assets/flag.png" alt="Flag Icon" class="icon" id="icon-my-journey" />
+    <span class="name" id="name-my-journey">My Journey</span>
+  </button>
+ </div>
+</div>

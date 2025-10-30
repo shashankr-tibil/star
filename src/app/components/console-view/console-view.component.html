@@ -1,0 +1,62 @@
+<div id="main-container">
+  <div class="header-text-container" id="header-text-container">
+    <div class="welcome-text" id="welcome-text">Welcome {{ userProfile?.uname || "Guest" }}</div>
+    <div class="mission-status" id="mission-status">Mission Activated! Learn, Earn, and Excel!</div>
+  </div>
+  <!-- loading section -->
+   <div *ngIf="isLoading"><app-loader></app-loader></div>
+  <!-- Mission Path Section -->
+   
+ <div class="mission-container">
+   <div class="mission-path" id="mission-path" *ngIf="!isLoading">
+
+  <ng-container *ngIf="missionSteps && missionSteps.length > 0">
+    <ng-container *ngFor="let role of missionSteps; let i = index">
+
+      <!-- Step Item -->
+      <div class="mission-step"   [ngStyle]="{ 'margin-left': i === 5 ? '-20px' : '0px' }">
+        <div class="step-icon" >
+          <img
+            [src]="
+              isGoldenStar(i, activeStep)
+                ? '/assets/console-golden-star.png'
+                : '/assets/console-silver-star.png'
+            "
+            alt="star"
+            class="org-star"
+            [attr.id]="'star-img-' + i"
+          />
+        </div>
+
+        <div class="step-name" [attr.id]="'mission-role-' + i" >
+          {{ role }}
+        </div>
+      </div>
+
+      <!-- Connector / Progress Bar -->
+      <div *ngIf="i !== missionSteps.length - 1" class="connector-bar">
+        <div
+          class="progress-fill"
+          [style.width]="getProgressWidth(i)"
+          [attr.id]="'progress-fill-' + i"
+        ></div>
+      </div>
+
+    </ng-container>
+  </ng-container>
+
+</div>
+ </div>
+
+
+  <!-- 🚀 Astronaut (Above the Progress Bar, Moving in Sync) -->
+  <div class="autsronut-container">
+    <img
+    class="astronaut"
+    id="astronaut-img"
+    src="/assets/console-astronaut.png"
+    alt="Astronaut"
+    [style.left]="getAstronautPosition()"
+  />
+  </div>
+</div>

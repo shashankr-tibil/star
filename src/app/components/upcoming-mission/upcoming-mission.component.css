@@ -1,0 +1,352 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.badge-message {
+  display: flex;
+    position: relative;
+    text-align: center;
+    left: 9%;
+    font-weight: 800;
+    bottom: -25vh;
+    height: 12vh;
+    width: 70%;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.no-badge-message {
+  font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: 0.1em;
+    display: inline-block;
+}
+
+.no-badge-message:hover {
+  transform: scale(1.1);
+}
+
+.no-badge-message:hover::before,
+.no-badge-message:hover::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: burst 0.8s ease-out forwards;
+}
+
+.no-badge-message:hover::before {
+  background: radial-gradient(circle, rgba(255, 0, 150, 0.6), transparent);
+  z-index: -1;
+}
+
+.no-badge-message:hover::after {
+  background: radial-gradient(circle, rgba(0, 200, 255, 0.6), transparent);
+  z-index: -2;
+}
+
+@keyframes burst {
+  0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 1;
+  }
+  70% {
+      opacity: 0.8;
+  }
+  100% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+  }
+}
+
+
+.progress-container {
+  position: absolute;
+  top: -78px;
+  left: 44%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  
+}
+.progress-text{
+      font-size: 14px;
+    font-weight: bold;
+    font-family: "Exo 2";
+    display: block;
+    color: #ffffff;
+    
+}
+
+
+
+.unlock-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.unlock-popup {
+  background-color: #12004B;
+  padding: 30px;
+  border-radius: 10px;
+  width: 580px;
+  height: 250px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.unlock-popup-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 15px;
+  justify-content: center;
+  gap: 4px;
+}
+
+.badge-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.badge-title {
+  font-size: 20px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.unlock-popup-description {
+  margin: 15px 0 25px;
+  font-size: 14px;
+}
+
+.unlock-popup-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 13px;
+  width: 200px;
+  margin: auto;
+}
+
+.cancel-button,
+.unlock-popup-button {
+  background-color: #12004B;
+  color: white;
+  border: 1px solid #5C38CE;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.unlock-popup-button {
+  background-color: #6c63ff;
+  border-color: #6c63ff;
+}
+
+.silver-background {
+  
+    top: 56%;
+    left: 44%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.back-img {
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 312px;
+  height: 393px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+}
+
+.badge-code p {
+  font-size: 12px;
+  font-family:"Exso 2";
+  color: white;
+  bottom: 110%;
+  position: absolute;
+  left: 42%;
+}
+
+.badge-name {
+  width: 16vw;
+  height: 39px;
+  position: absolute;
+  padding-top: 4px;
+  bottom: 23%;
+  text-align: center;
+}
+
+.badge-name p {
+  font-size: 12px;
+  font-family:"Exo 2";
+  color: white;
+  white-space: nowrap;
+}
+
+.puzzle-piece {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.piece-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.transparent {
+  filter: grayscale(1);
+}
+
+.colored {
+  filter: none;
+}
+
+.rotatable-image {
+  position: absolute;
+  width: 50%;
+  height: auto;
+  opacity: 0;
+  top: 10%;
+  left: 25%;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.rotatable-image.active {
+  opacity: 1;
+}
+
+.rotate-button-next {
+  position: absolute;
+  bottom: 54%;
+  right: -36%;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.rotate-button-back {
+  position: absolute;
+  bottom: 54%;
+  left: -36%;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.rotate-button-next img,
+.rotate-button-back img {
+  width: 24px;
+  height: 24px;
+}
+
+.unlock-icon {
+  font-size: 14px;
+  color: white;
+  font-weight: bold;
+  margin-top: 5px;
+  display: inline-block;
+  top: 85%;
+  left: 49%;
+}
+
+.lock-img {
+  transform: translate(-50%, -50%);
+  top: 80%;
+  left: 28%;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  position: absolute;
+  object-fit: contain;
+}
+
+.unlock-text {
+  height: 10px;
+  width: 70%;
+  position: absolute;
+  left: 32%;
+  font-family:"Exo 2";
+ top: 77%;}
+
+
+.unlock {
+  position: absolute;
+  top: 258px;
+  left: 65%;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+.unlock-button {
+  background-color: #fdb827;
+  color: #853400;
+  font-size: 1rem;
+  font-family:"Exo 2";
+  font-weight: bold;
+  padding: 8px 60px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  position: absolute;
+}
+
+.indexing-class {
+  top: 27vh;
+    left: 39%;
+    width: 10%;
+    height: 0%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    position: relative;
+    font-family:"Exo 2";
+}
+
+
+.index-alignment{
+  height: 62vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1%;
+  position: absolute;
+  bottom: -8vh;
+  width: 59%;
+  left: 15vw;
+}

@@ -1,0 +1,271 @@
+#main-container{
+  /* background-color: red; */
+  display: flex;
+  flex-direction: column;
+  /* justify-content: ; */
+  height: 100%;
+}
+.header-text-container{
+  /* background-color: blue; */
+  /* height: 20%; */
+  padding: 20px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: -150px;
+}
+
+.welcome-text {
+   /* position: relative;  */
+   font-family: 'Exo 2';
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+.mission-text{
+  /* position: relative; */
+  font-family: 'Exo 2';
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+  /* margin-top: 10px; */
+}
+
+.mission-container{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: "Exo 2";
+  margin-top: 10px;
+  padding: 20px;
+}
+
+
+
+
+
+/* .welcome-text {
+   position: relative; 
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+} */
+
+/* .mission-status {
+  position: relative;
+  font-size: 1rem;
+  text-align: center;
+  
+} */
+
+/* .mission-container {
+  position: fixed;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: "Exo 2";
+  margin-top: 10px;
+  padding: 20px;
+  left: 100px;
+
+} */
+
+.mission-path {
+  /* position: relative; */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  /* left: 0%; */
+  width: 90%;
+  /* bottom: -15vh; */
+  
+}
+
+.mission-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  text-align: center;
+  color: gray;
+  /* position: relative; */
+  font-family: "Exo 2";
+  /* background-color: red; */
+}
+
+
+
+.astronaut {
+  position: absolute;
+  left: 10vw;
+  transform: translateY(-50%);
+  transition: left 0.8s linear; 
+    top: 23vh;
+    height: 7vh;
+
+}
+
+
+/* @media (max-width: 768px) {
+  .console-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .welcome-text {
+    font-size: 16px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-top: 60px;
+  }
+
+  .mission-status {
+    font-size: 0.9rem;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-top: 100px;
+  }
+
+  .start-mission-btn {
+    width: 200px;
+    height: 40px;
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .mission-step {
+    flex: 0 0 45%; 
+    margin-bottom: 20px;
+  }
+
+  
+  
+} */
+
+
+
+.console-container {
+  width: 100%;
+  height: 100%;
+  /* background-color: aqua; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.progress-system {
+  width: 90%;
+  position: relative;
+}
+
+.steps-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  /* padding: 0 20px; */
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.step-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.step-icon img {
+  width: 100%;
+  height: 100%;
+  /* border: 1px solid black; */
+  border-radius: 50%;
+  background: white;
+  position: relative;
+  z-index: 3;
+}
+
+.step-name {
+  color: #ffffff;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.connector-bar {
+  flex: 1;
+  height: 6px;
+  background: #73737380;
+  box-shadow: 0px 0px 10px 0px #73737380;
+  /* border-radius: 10px; */
+  margin: 0 -45px;
+  position: relative;
+  top: -14px;
+  z-index: 1;
+  min-width: 30px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: #FDB827;
+  /* border-radius: 10px; */
+  transition: width 0.5s ease-in-out;
+  z-index: 2;
+}
+
+@media screen and (max-width: 950px) {
+  .step-name {
+    font-size: 0.5rem;
+    text-wrap: wra;
+  }
+
+  .step-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .connector-bar {
+    margin: 0 -60px;
+    top: -10px;
+  }
+  .mission-step{
+    margin-left: 0 !important;
+  }
+
+  .header-text-container{
+    font-size: 0.9rem;
+  }
+  .welcome-text{
+    font-size: 1.2rem;
+}
+}
+.autsronut-container{
+  background-color: red;
+  position: relative;
+  top: -70vh;
+  width: 61vw;
+  left: 7vw;
+}

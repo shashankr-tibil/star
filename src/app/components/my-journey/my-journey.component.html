@@ -1,0 +1,112 @@
+<div class="header-text-container" id="header-text-container">
+    <div class="welcome-text" id="welcome-text">Cosmonaut Journey</div>
+</div>
+
+
+<!-- loading section -->
+   <div *ngIf="isLoading"><app-loader></app-loader></div>
+
+<div class="journey-container" id="journey-container" *ngIf="!isRewardDetailsVisible && !isLoading">
+  <div class="mission-path-scroll-container" id="mission-path-scroll-container">
+    <div class="mission-path" id="mission-path">
+      <div
+        class="mission-step"
+        *ngFor="let role of missionSteps; let i = index"
+        [class.active]="isGoldenStar(i)"
+        [attr.id]="'mission-step-' + i"
+      >
+        <img
+          [src]="isGoldenStar(i) ? '/assets/console-golden-star.png' : '/assets/greylock.png'"
+          alt="star"
+          class="org-star"
+          [attr.id]="'org-star-' + i"
+          [ngClass]="{ 'shift-star': hoveredCompleted && !isGoldenStar(i) }"
+          [style.--shift-amount]="getShiftAmount(i) + 'vw'"
+        />
+
+        <span
+          class="role-text"
+          [attr.id]="'role-text-' + i"
+          [ngClass]="{ 'shift-star': hoveredCompleted && !isGoldenStar(i) }"
+          [style.--shift-amount]="getShiftAmount(i) + 'vw'"
+        >
+          {{ role }}
+        </span>
+
+        <div
+          class="progress-line-container"
+          *ngIf="i < missionSteps.length - 1"
+          [attr.id]="'progress-line-container-' + i"
+          (mouseenter)="keepHovering(i)"
+          (mouseleave)="stopHovering()"
+        >
+          <div class="progress-line" [attr.id]="'progress-line-' + i">
+            <div
+              class="dotted-line"
+              [attr.id]="'dotted-line-' + i"
+              [ngClass]="{ 'shift-star': hoveredCompleted && !isGoldenStar(i) }"
+              [style.--shift-amount]="getShiftAmount(i) + 'vw'"
+              [style.--scale-amount]="getLineScale(i)"
+            ></div>
+
+            <div
+              *ngFor="let badge of badgeDetailsByStep[i]; let j = index"
+              class="badge-dot"
+              [attr.id]="'badge-dot-' + i + '-' + j"
+              (mouseenter)="onBadgeHover(badge, i)"
+              (mouseleave)="onBadgeLeave()"
+              [style.cursor]="'pointer'"
+              [class.completed]="badge.bstatus?.toLowerCase() === 'completed'"
+              [class.inprogress]="badge.bstatus?.toLowerCase() === 'in progress'"
+              [class.assigned]="badge.bstatus?.toLowerCase() === 'assigned'"
+              [style.left.%]="getDotPosition(j, badgeDetailsByStep[i].length)"
+            ></div>
+
+            <div
+              class="progress-fill"
+              [attr.id]="'progress-fill-' + i"
+              [ngStyle]="{ width: getProgressWidth(i) }"
+            ></div>
+          </div>
+
+          <div class="badge-container" [attr.id]="'badge-container-' + i">
+            <div
+              class="badge-details"
+              *ngIf="hoveredIndex === i && badgeDetails.length > 0"
+              [attr.id]="'badge-details-' + i"
+              (mouseenter)="keepHovering(i)"
+              (mouseleave)="stopHovering()"
+              [style.left]="getbadgelength(i) + 'vw'"
+            >
+              <div *ngFor="let badge of badgeDetails">
+                <img
+                  [src]="badge.imageurl"
+                  [attr.id]="'badge-img-' + i + '-' + badge.bcode"
+                  [ngClass]="{
+                    'completed-badge': badge.bstatus?.toLowerCase() === 'completed',
+                    'inprogress-badge': badge.bstatus?.toLowerCase() === 'in progress',
+                    'assigned-badge': badge.bstatus?.toLowerCase() === 'assigned'
+                  }"
+                  alt="badge"
+                  (click)="onBadgeClick(badge)"
+                  [style.cursor]="badge.bstatus?.toLowerCase() === 'completed' || badge.bstatus?.toLowerCase() === 'in progress' || badge.bstatus?.toLowerCase() === 'assigned' ? 'pointer' : 'default'"
+                />
+                <p [attr.id]="'badge-text-' + i + '-' + badge.bcode">
+                  {{ badge.status === 'Assigned' ? badge.bname : badge.bcode }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <app-badge-details-popup
+      *ngIf="isPopupActive"
+      [uid]="uid"
+      [badge]="selectedBadge"
+      [quests]="medalQuests"
+      (close)="closeMedalPopup()"
+    ></app-badge-details-popup>
+  </div>
+</div>

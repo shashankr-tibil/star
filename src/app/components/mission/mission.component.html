@@ -1,0 +1,430 @@
+
+<div
+  *ngIf="showMissionPopup"
+  class="mission-popup-overlay"
+>
+  <div class="popup-container upload-pop" id="popup-container" style="width: 1116px;">
+    <!-- <div class="title-name uload-popup" id="popup-title-name">
+      <img
+        src="assets/puzzle_piece.png"
+        alt="Header Icon"
+        class="header-icon"
+        id="popup-header-icon"
+      />
+      <h2 class="popup-title" id="popup-title">
+        {{ selectedQuestName || "Loading..." }}
+      </h2>
+    </div> -->
+    
+    
+    <h2 class="mission-title">Mission Complete</h2> 
+    
+
+    <p class="mission-desc">
+      Please upload your assessment proof before confirming completion.
+    </p>
+
+
+<div class="file-upload-box">
+  
+  <label for="fileinput">
+    <div class="file-upload-content">
+      
+      <div *ngIf="!imagePreview" class="uploadIconContent">
+        <img src="assets/upload 1.png" alt="Upload Icon" class="upload-icon" height="33px" width="33px" />
+        <div class="upload-instruction">Upload Certificate</div> 
+      </div>
+
+      
+      <div *ngIf="imagePreview" class="preview-container">
+        <img [src]="imagePreview" alt="Preview" class="preview-image" />
+      </div>
+    </div>
+  </label>
+
+  <div *ngIf="imagePreview" class="popup-action" (click)="removeImage()">
+    <img src="../../../assets/x-button.png" alt="Remove" class="remove-icon" />
+  </div>
+
+  
+  <div *ngIf="filename">{{ filename }}</div>
+  <div *ngIf="fileError" class="file-error">{{ fileError }}</div>
+
+  <input type="file" style="display: none;" (change)="onFileSelected($event)" id="fileinput" />
+</div>
+
+
+
+
+     <div class="mission-buttons">
+      <button class="mission-cancel-btn" (click)="closeMissionPopup()">Cancel</button>
+      <button class="mission-confirm-btn" (click)="confirmToggle()" [disabled]="submitDisabled" >Submit</button>
+    </div>
+   </div>
+</div>
+ 
+
+<!-- Popup Modal -->
+<div *ngIf="showPopup1" class="popup-overlayer" id="popup-overlayer">
+  <div class="popup-container" id="popup-container">
+    <div class="title-name" id="popup-title-name">
+      <img
+        src="assets/puzzle_piece.png"
+        alt="Header Icon"
+        class="header-icon"
+        id="popup-header-icon"
+      />
+      <h2 class="popup-title" id="popup-title">
+        {{ selectedQuestName || "Loading..." }}
+      </h2>
+    </div>
+
+    <div class="popup-header" id="popup-header">
+      <button class="close-button" id="popup-close-button" (click)="close()">
+        <img src="assets/x-button.png" alt="Close" />
+      </button>
+    </div>
+
+    <div
+      *ngIf="showQuizPopup"
+      class="quiz-popup-overlay"
+      id="quiz-popup-overlay"
+    >
+      <div class="quiz-popup-container" id="quiz-popup-container">
+        <h2 class="quiz-popup-title" id="quiz-popup-title">Start Quiz</h2>
+        <div class="quiz-popup-content" id="quiz-popup-content">
+          <a
+            [href]="currentAssessmentLink"
+            target="_blank"
+            id="quiz-assessment-link"
+            >{{ currentAssessmentLink }}</a
+          >
+        </div>
+        <div class="quiz-popup-buttons" id="quiz-popup-buttons">
+          <button
+            class="cancel-button"
+            id="quiz-cancel-button"
+            (click)="closeQuizPopup()"
+          >
+            Cancel
+          </button>
+          <button
+            class="submit-button"
+            id="quiz-submit-button"
+            (click)="onSubmitClick()"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="showSubmitPopup"
+      class="submit-popup-overlay"
+      id="submit-popup-overlay"
+    >
+      <div class="submit-popup-container" id="submit-popup-container">
+        <button
+          class="close-submit-popup"
+          id="submit-popup-close"
+          (click)="closeSubmitPopup()"
+        >
+          <img src="assets/x-button.png" alt="Close" />
+        </button>
+        <div class="submit-popup-content" id="submit-popup-content">
+          <h2 class="submit-popup-title" id="submit-popup-title">
+            Congratulations!
+          </h2>
+          <div class="coin-icon-container" id="submit-coin-container">
+            <img
+              src="assets/StarCoin.png"
+              alt="Coin Bag Icon"
+              class="coin-bag-icon"
+              id="coin-bag-icon"
+            />
+            <span class="coin-value" id="submit-coin-value">1000</span>
+          </div>
+          <p class="submit-popup-message" id="submit-popup-message">
+            You've earned 1000 coins for completing submissions!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="showCongratsPopup"
+      class="congrats-popup-overlay"
+      id="congrats-popup-overlay"
+    >
+      <div class="congrats-popup-container" id="congrats-popup-container">
+        <div class="congrats-content" id="congrats-content">
+          <img
+            src="assets/image 47.png"
+            alt="Celebration Icon"
+            class="celebration-icon"
+            id="celebration-icon"
+          />
+          <span class="congrats-message" id="congrats-message"
+            >Congratulations! Sub-missions completed!</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-body" id="popup-body">
+      <div class="topics-list" id="topics-list">
+        <div
+          class="topic-item"
+          *ngFor="let task of tasksToShow"
+          [id]="'topic-item-' + task.tid"
+        >
+          <div class="topic" id="topic">
+            <div
+              class="topic-box"
+              [ngClass]="{ 'assessment-topic': task.ttype === 'Assessment' }"
+              [id]="'topic-box-' + task.tid"
+            >
+              <div
+                class="topic-details"
+                [ngClass]="{
+                  'assessment-task': task.ttype === 'Assessment',
+                  'learning-task': task.ttype === 'Learning',
+                }"
+                [id]="'topic-details-' + task.tid"
+              >
+                <div class="task-title" [id]="'task-title-' + task.tid">
+                  <img
+                    [src]="
+                      task.ttype === 'Assessment'
+                        ? 'assets/assesment_task.png'
+                        : 'assets/learning_task.png'
+                    "
+                    alt="Task Icon"
+                  />
+                  {{ task.tname }}
+                </div>
+
+                <ng-container
+                  *ngIf="task.ttype === 'Assessment'; else learningTask"
+                >
+                  <a
+                    class="assessment-btn"
+                    [id]="'assessment-btn-' + task.tid"
+                    [href]="task.tdetails"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Click Here to Start the Assessment
+                  </a>
+                </ng-container>
+
+                <ng-template #learningTask>
+                  <div
+                    class="suggested-learning"
+                    [id]="'suggested-learning-' + task.tid"
+                  >
+                    Suggested Learning:
+                    <a
+                      [href]="task.tdetails"
+                      target="_blank"
+                      [id]="'learning-link-' + task.tid"
+                      >{{ task.tdetails }}</a
+                    >
+                  </div>
+                </ng-template>
+              </div>
+
+              <div class="topic-meta" [id]="'topic-meta-' + task.tid">
+                <div class="coin-section" [id]="'coin-section-' + task.tid">
+                  <span class="task-level">Basic : 2 hours</span>
+                  <div class="coin-box" [id]="'coin-box-' + task.tid">
+                    <img
+                      src="assets/StarCoin.png"
+                      alt="Coin Icon"
+                      class="coin-icon"
+                      [id]="'coin-icon-' + task.tid"
+                    />
+                    <span class="coin-value" [id]="'coin-value-' + task.tid">
+                      {{
+                        task.ttype === "assessment"
+                          ? getTotalCoins()
+                          : task.coins || 0
+                      }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="status-button"
+              [id]="'status-button-' + task.tid"
+              (click)="promptToggleStatus(task)"
+[disabled]="
+  (task.ttype === 'Assessment' && !allLearningTasksCompleted) ||
+  (task.ttype === 'Assessment' && task.tstatus === 'Completed')
+"
+              [style.background-color]=" task.ttype === 'Assessment' && task.tstatus === 'Completed' ? 'rgba(47,153,86,0.4)' : '' "
+            >
+              {{
+                task.tstatus === "Completed" ? "✅ Completed" : "Mark Complete"
+              }}
+            </button>
+
+            <div
+              *ngIf="showPopup"
+              class="mission-popup-container"
+              id="mission-popup-container"
+            >
+              <div class="mission-popup-content" id="mission-popup-content">
+                <button
+                  class="mission-close-popup"
+                  id="mission-close-button"
+                  (click)="closePopup()"
+                >
+                  ×
+                </button>
+                <p>
+                  {{
+                    taskToToggle?.status === "Completed"
+                      ? "Would you like to revert this task to in progress?"
+                      : "Are you sure you’d like to mark this as completed?"
+                  }}
+                </p>
+                <div class="mission-popup-buttons" id="mission-popup-buttons">
+                  <button
+                    class="mission-cancel-btn"
+                    id="mission-cancel-btn"
+                    (click)="closePopup()"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    class="mission-confirm-btn"
+                    id="mission-confirm-btn"
+                    (click)="confirmToggle()"
+                  >
+                    Confirm
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main-container">
+  <!-- Progress Bar and Content -->
+<div class="progress-container" id="progress-container">
+  <span class="progress-text" id="progress-text">
+    {{ getQuestCompletionStatus(tasks).completed }}/{{
+      getQuestCompletionStatus(tasks).total
+    }}
+    quest Completed
+  </span>
+  <div class="progress-bar" id="progress-bar">
+    <div
+      class="progress-fill"
+      id="progress-fill"
+      [style.width]="progress + '%'"
+    ></div>
+  </div>
+  <span class="progress-percentage" id="progress-percentage"
+    >{{ progress | number: "1.0-0" }}%</span
+  >
+</div>
+
+<!-- loading section -->
+<div *ngIf="isLoading"><app-loader></app-loader></div>
+
+<!-- Puzzle Area -->
+<div
+  class="silver-background"
+  id="puzzle-background"
+  *ngIf="!isRewardDetailsVisible && !isLoading"
+>
+  <div [ngStyle]="gridStyles" id="puzzle-grid">
+    <div
+      *ngFor="let piece of puzzlePieces; let i = index"
+      class="puzzle-piece"
+      [id]="'puzzle-piece-' + i"
+      (click)="onPuzzlePieceClick(piece, i)"
+      (mouseover)="onMouseEnter($event, piece,  i)"
+      (mouseout)  ="onMouseLeave()"
+      style="cursor: pointer;"
+      [title]="piece.qname"
+    >
+      <img
+        *ngIf="piece && !piece.isPlaced"
+        [src]="piece.src"
+        alt="puzzle-piece"
+        class="piece-image"
+        [ngClass]="{ colored: !piece.isTransparent }"
+        [id]="'piece-image-' + i"
+        [title] = "piece.qname"
+      />
+    </div>
+  </div>
+
+  <div class="back-button-container" id="back-button-container">
+    <button
+      class="back-button"
+      id="back-button"
+      (click)="navigateToCurrentMission()"
+    >
+      <img src="assets/back.png" alt="Back" class="back-icon" id="back-icon" />
+    </button>
+  </div>
+</div>
+
+<div class="badges-name" id="badges-name">
+  <p id="badges-name-text">{{ badge[0].bname || "Loading..." }}</p>
+</div>
+
+</div>
+<!-- Tooltip -->
+<!-- <div *ngIf="hoveredItem"
+    style="
+      background-color: #1816166b;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      position: fixed;
+      pointer-events: none;
+      "
+>
+
+<p *ngIf="hoveredItem"
+    [style.position]="'fixed'"
+   [style.top.px]="popupY"
+   [style.left.px]="popupX"
+   style=" 
+     background-color: rgb(5, 8, 50);
+     padding: 1rem;
+     color: rgb(245, 240, 240);
+     text-align: center;
+     z-index: 1000;
+     width:200px;
+     text-align: center;
+     pointer-events: none;
+     transition: opacity 0.1s ease;">
+    {{ hoveredItem }}
+
+</p>
+
+</div> -->
+
+<div *ngIf="hoveredItem" class="overlay">
+  <p *ngIf="hoveredItem"
+     class="popup-tooltip"
+     [style.top.px]="popupY"
+     [style.left.px]="popupX">
+    {{ hoveredItem }}
+  </p>
+</div>

@@ -1,0 +1,189 @@
+<div class="popup-overlay" id="popup-overlay" (click)="close.emit()">
+  <div class="popup-content" id="popup-content" (click)="$event.stopPropagation()">
+    <!-- Popup Header -->
+    
+      <div class="popup-header">
+        <h3 class="badge-title popup-header" id="badge-title">{{ badge?.bname || 'Badge Name' }}</h3>
+        <div class="close-btn" id="close-btn" (click)="close.emit()">
+        <img src="assets/badge-details-close.png" alt="Close" id="close-img" />
+      </div>
+      </div>
+
+
+      <!-- Summary Section -->
+      <div class="badge-summary" id="badge-summary">
+        <span class="quest" id="quest-btn">
+          Quests - {{ completedQuests }}/{{ totalQuests }}
+        </span>
+        <span class="coin" id="coin-btn">
+          <img src="assets/coinstar.png" alt="Coin Icon" class="coin-icon" id="coin-icon-summary" />
+          {{ earnedCoins }}/{{ totalQuestCoins }}
+        </span>
+      </div>
+
+    <!-- Popup Body -->
+    <div class="popup-body" id="popup-body">
+      <!-- Quest List -->
+      <div
+        *ngFor="let quest of quests; let i = index"
+        class="quest-section"
+        [ngClass]="{'Completed': quest.status === 'Completed', 'not-started': quest.status !== 'Completed'}"
+        [attr.id]="'quest-section-' + i"    (click)="journeyType === 'myjourney' ? onQuestTitleClick(quest, i) : null"
+
+      >
+        <div class="quest-details" [attr.id]="'quest-details-' + i">
+          <h6 class="quest-title" [attr.id]="'quest-title-' + i" >{{ quest.title }}</h6>
+          <div class="quest-timeline-container">
+          <div class="quest-timeline" *ngIf="quest.status === 'Completed'" [attr.id]="'quest-timeline-' + i">
+
+            <div class="timeline-item disc timeline1" [attr.id]="'timeline-start-' + i">
+              <span>Started on {{ quest.startdate | date: 'dd MMM yyyy, h:mm a' }}</span>
+            </div>
+            <div class="timeline-item dotted-line" [attr.id]="'timeline-time-' + i">
+              <span class="time-taken">Time taken  {{ quest.timeTaken }}</span>
+            </div>
+            <div class="timeline-item disc timeline2" [attr.id]="'timeline-complete-' + i" >
+              <span>Completed on {{ quest.completeddate ? (quest.completeddate | date: 'dd MMM yyyy, h:mm a') : 'Date not available' }}</span>
+            </div>
+          </div>
+          <span class="quest-status" *ngIf="quest.status !== 'Completed'" [attr.id]="'quest-status-' + i">
+            Complete the quest to view the timeline
+          </span>
+        
+        <div class="quest-reward" [attr.id]="'quest-reward-' + i">
+          <img src="assets/coinstar.png" alt="Coin Icon" class="coin-icon" [attr.id]="'coin-icon-' + i" />
+          <span [attr.id]="'reward-value-' + i">{{ quest.reward || 0 }}</span>
+        </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Unlock Mission Button for Assigned Badges -->
+      <div class="unlock-section" id="unlock-section" *ngIf="badge?.bstatus?.toLowerCase() === 'assigned'">
+        <button class="unlock-btn" id="unlock-btn" (click)="unlockMission()">Unlock Mission</button>
+      </div>
+
+      <!-- Quest Tasks Popup -->
+      <div *ngIf="showQuestPopup" class="popup-overlayer" id="quest-popup-overlayer">
+        <div class="popup-container" id="quest-popup-container">
+          <div class="title-name" id="quest-popup-title-name">
+            <img
+              src="assets/puzzle_piece.png"
+              alt="Header Icon"
+              class="header-icon"
+              id="quest-popup-header-icon"
+            />
+            <h2 class="popup-title" id="quest-popup-title">
+              {{ selectedQuest?.title || 'Loading...' }}
+            </h2>
+            
+          </div>
+
+          <div class="popup-header2" id="quest-popup-header">
+            <button class="close-button" id="quest-popup-close-button" (click)="closeQuestPopup()">
+              <img src="assets/x-button.png" alt="Close" />
+            </button>
+          </div>
+
+          <div class="popup-body" id="quest-popup-body">
+            <div class="topics-list" id="topics-list">
+              <div
+                class="topic-item"
+                *ngFor="let task of tasksToShow"
+                [id]="'topic-item-' + task.tid"
+              >
+                <div class="topic" id="topic">
+                  <div
+                    class="topic-box"
+                    [id]="'topic-box-' + task.tid"
+                  >
+                    <div
+                      class="topic-details learning-task"
+                      [id]="'topic-details-' + task.tid"
+                    >
+                      <div class="task-title" [id]="'task-title-' + task.tid">
+                        <img
+                          src="assets/learning_task.png"
+                          alt="Task Icon"
+                        />
+                        {{ task.tname }}
+                      </div>
+                      <div class="suggested-learning" [id]="'suggested-learning-' + task.tid">
+                        Suggested Learning:
+                        <a [href]="task.tdetails" target="_blank" [id]="'learning-link-' + task.tid">
+                          {{ task.tdetails }}
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- <div class="topic-meta" [id]="'topic-meta-' + task.tid">
+                      <div class="coin-section" [id]="'coin-section-' + task.tid">
+                        <span class="task-level">Basic : 2 hours</span>
+                        <div class="coin-box" [id]="'coin-box-' + task.tid">
+                          <img
+                            src="assets/StarCoin.png"
+                            alt="Coin Icon"
+                            class="coin-icon"
+                            [id]="'coin-icon-' + task.tid"
+                          />
+                          <span class="coin-value" [id]="'coin-value-' + task.tid">
+                            {{ task.coins || 0 }}
+                          </span>
+                        </div>
+                      </div>
+                    </div> -->
+                  </div>
+
+                  <!-- <button
+                    class="status-button"
+                    [id]="'status-button-' + task.tid"
+                    (click)="promptToggleStatus(task)"
+                  >
+                    {{ task.tstatus === 'Completed' ? '✅ Completed' : 'Mark Complete' }}
+                  </button> -->
+
+                  <div
+                    *ngIf="showTaskPopup"
+                    class="mission-popup-container"
+                    id="mission-popup-container"
+                  >
+                    <div class="mission-popup-content" id="mission-popup-content">
+                      <button
+                        class="mission-close-popup"
+                        id="mission-close-button"
+                        (click)="closeTaskPopup()"
+                      >
+                        ×
+                      </button>
+                      <p>
+                        {{ taskToToggle?.tstatus === 'Completed'
+                          ? 'Would you like to revert this task to in progress?'
+                          : 'Are you sure you’d like to mark this as completed?' }}
+                      </p>
+                      <div class="mission-popup-buttons" id="mission-popup-buttons">
+                        <button
+                          class="mission-cancel-btn"
+                          id="mission-cancel-btn"
+                          (click)="closeTaskPopup()"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          class="mission-confirm-btn"
+                          id="mission-confirm-btn"
+                          (click)="confirmToggle()"
+                        >
+                          Confirm
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

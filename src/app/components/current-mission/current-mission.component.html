@@ -1,0 +1,117 @@
+<div class="main-container">
+  <div class="progress-container" id="progress-container" *ngIf="inProgressBadges.length > 0 && hasInProgressBadges">
+  <span class="progress-text" id="progress-text">
+    Pick up where you left off! Complete quests to win the badge!
+  </span>
+</div>
+
+<div class="badge-message" id="badge-message" *ngIf="inProgressBadges.length === 0 && !hasInProgressBadges && !isLoading">
+  <p class="no-badge-message" id="no-badge-message">No current missions available. Unlock a badge to start a mission!</p>
+</div>
+
+ <!-- loading section -->
+   <div *ngIf="isLoading"><app-loader></app-loader></div>
+
+<div class="index-alignment" id="index-alignment" *ngIf="inProgressBadges.length > 0 && hasInProgressBadges && !isLoading">
+  <div class="silver-background" id="silver-background" *ngIf="inProgressBadges.length > 0 && hasInProgressBadges">
+    <div class="badge-code" id="badge-code">
+      <p id="badge-code-text">{{ inProgressBadges[activeIndex]?.bcode }}</p>
+    </div>
+
+    <div class="badge-name" id="badge-name">
+      <p id="badge-name-text">{{ inProgressBadges[activeIndex]?.bname }}</p>
+    </div>
+
+    <div id="puzzle-grid" *ngIf="puzzlePieces && puzzlePieces.length > 0" [ngStyle]="gridStyles">
+      <div *ngFor="let piece of puzzlePieces; let i = index" class="puzzle-piece" [attr.id]="'puzzle-piece-' + i">
+        <img *ngIf="piece && !piece.isPlaced" 
+             [src]="piece.src" 
+             alt="puzzle-piece" 
+             class="piece-image" 
+             [class.colored]="!piece.isTransparent" 
+             [class.transparent]="piece.isTransparent">
+      </div>
+    </div>
+
+    <img id="image" 
+         *ngIf="imageVisible && puzzlePieces.length === 0" 
+         [src]="imageList[activeImageIndex]" 
+         [ngStyle]="getImageStyle(imageList[activeImageIndex])" 
+         class="rotatable-image active" />
+
+    <button id="right-arrow" class="rotate-button-next" 
+            *ngIf="inProgressBadges.length > 1" 
+            (click)="onNextClick()">
+      <img src="/assets/arrow-right.png" alt="arrow" />
+    </button>
+
+    <button id="left-arrow" class="rotate-button-back" 
+            *ngIf="inProgressBadges.length > 1" 
+            (click)="onBackClick()">
+      <img src="/assets/arrow-left.png" alt="arrow" />
+    </button>
+
+    <div class="progress-bar" id="badge-progress-bar">
+      <div class="progress-fill" id="badge-progress-fill" [attr.data-badge-id]="inProgressBadges[activeIndex]?.bid" [style.width]="progress + '%' "></div>
+    </div>
+    <span class="progress-percentage" id="badge-progress-percentage">{{ progressText }}</span>
+
+    <div class="resume-container" id="resume-container">
+      <button class="resume-button1" id="resume-button" (click)="onResumeClick()" *ngIf="inProgressBadges.length > 0">
+        Resume Mission
+      </button>
+    </div>
+  </div>
+
+  <div class="indexing-class" id="badge-index" *ngIf="inProgressBadges.length > 0 && hasInProgressBadges">
+    <p id="badge-index-text">{{ activeIndex + 1 }}/{{ getProgressbadgecount('in progress') }}</p>
+  </div>
+</div>
+</div>
+
+<!-- <div *ngIf="showPopup" class="popup-overlay" id="badge-popup-overlay">
+  <div class="badge-container" id="badge-popup-container">
+    <div class="badge-header" id="badge-popup-header">
+      <h2 class="badge-title" id="badge-popup-title">Learning Badges</h2>
+      <button class="close-button" id="badge-popup-close" (click)="closePopup()">X</button>
+    </div>
+
+    <div class="badge-status-tabs" id="badge-status-tabs">
+      <button class="status-tab" id="status-tab-inprogress"
+              [class.active]="selectedStatus === 'inProgress'"
+              (click)="selectStatus('inProgress')">
+        In Progress Badges
+      </button>
+      <button class="status-tab" id="status-tab-assigned"
+              [class.active]="selectedStatus === 'Assigned'"
+              (click)="selectStatus('Assigned')">
+        Assigned Badges
+      </button>
+      <button class="status-tab" id="status-tab-completed"
+              [class.active]="selectedStatus === 'Completed'"
+              (click)="selectStatus('Completed')">
+        Completed Badges
+      </button>
+    </div>
+
+    <div class="badge-cards" id="badge-cards">
+      <div class="badge-card" id="badge-card">
+        <div class="badge-header" id="badge-card-header">
+          <h4 class="badge-title" id="badge-card-title">{{ badge.name }}</h4>
+          <span class="days-left" id="badge-days-left">{{ badge.daysLeft }} days left</span>
+        </div>
+        <div class="badge-image" id="badge-card-image">
+          <div *ngFor="let badge of inProgressBadges" [attr.id]="'badge-img-wrapper-' + badge.bid">
+            <img [src]="badge.imageurl" [alt]="badge.bname" [attr.id]="'badge-img-' + badge.bid" />
+          </div>
+        </div>
+        <div class="badge-progress" id="badge-card-progress">
+          <div class="progress-bar" id="card-progress-bar">
+            <div class="progress-fill" id="card-progress-fill" [style.width]="progress + '%'"></div>
+          </div>
+          <span class="progress-text" id="card-progress-text">{{ progressText }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

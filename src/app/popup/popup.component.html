@@ -1,0 +1,21 @@
+<div *ngIf="show" class="popup-wrapper" role="alert" [ngClass]="type">
+  <div class="popup-action">
+    <button class="popup-close" (click)="close()">×</button>
+  </div>
+  <!-- Content section: icon + text -->
+  <div class="popup-content">
+    <div class="icon">
+      <ng-container *ngIf="type === 'success'">
+        <img src="../../assets/check (4) 1.png" alt="success" class="popup-image">
+      </ng-container>
+      <ng-container *ngIf="type === 'error'">
+        <img src="../../assets/close (10) 1.png" alt="error" class="popup-image">
+      </ng-container>
+    </div>
+    <div class="popup-body">
+      <div class="popup-message">{{ message }}</div>
+    </div>
+  </div>
+
+
+</div>

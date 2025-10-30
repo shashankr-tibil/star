@@ -1,0 +1,157 @@
+<div
+  class="progress-container"
+  id="progress-container"
+  *ngIf="
+    !isRewardDetailsVisible &&
+    filteredBadges.length > 0 &&
+    (unlockedBadge?.bstatus === 'Assigned' ||
+      unlockedBadge?.bstatus === 'unlocked' ||
+      unlockedBadge?.bstatus === 'In Progress')
+  "
+>
+  <span class="progress-text" id="progress-text">
+    Your next mission is ready – get started now!
+  </span>
+</div>
+
+<div
+  class="badge-message"
+  id="badge-message"
+  *ngIf="
+    !(
+      !isRewardDetailsVisible &&
+      filteredBadges.length > 0 &&
+      (unlockedBadge?.bstatus === 'Assigned' ||
+        unlockedBadge?.bstatus === 'unlocked' ||
+        unlockedBadge?.bstatus === 'In Progress')
+    ) && !isLoading
+  "
+>
+  <p class="no-badge-message" id="no-badge-message">No missions available!</p>
+</div>
+
+<div *ngIf="showUnlockPopup " class="unlock-popup-overlay" id="unlock-popup-overlay">
+  <div class="unlock-popup" id="unlock-popup">
+    <div class="unlock-popup-header" id="unlock-popup-header">
+      <img
+        src="/assets/Group.png"
+        alt="Badge Icon"
+        class="badge-icon"
+        id="badge-icon"
+      />
+      <span class="badge-title" id="badge-title">
+        <p>{{ badge[activeIndex]?.code }}</p>
+      </span>
+    </div>
+    <p class="unlock-popup-description" id="unlock-popup-description">
+      Badge assigned by Guardian(L&D)
+    </p>
+    <div class="unlock-popup-actions" id="unlock-popup-actions">
+      <button class="cancel-button" (click)="closeUnlockPopup()" id="cancel-button">
+        Cancel
+      </button>
+      <button class="unlock-popup-button" (click)="unlock()" id="unlock-button">
+        Unlock
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- loading section -->
+   <div *ngIf="isLoading"><app-loader></app-loader></div>
+
+
+
+<div
+  class="index-alignment"
+  id="index-alignment"
+  *ngIf="
+    !isRewardDetailsVisible &&
+    filteredBadges.length > 0 &&
+    (unlockedBadge?.bstatus === 'Assigned' ||
+      unlockedBadge?.bstatus === 'unlocked' ||
+      unlockedBadge?.bstatus === 'In Progress')&& !isLoading
+  "
+>
+  <div class="silver-background" id="silver-background">
+    <img src="/assets/badgebackground.png" class="back-img" id="badge-background" />
+
+    <div class="badge-code" id="badge-code">
+      <p>{{ unlockedBadge?.bcode }}</p>
+    </div>
+
+    <div class="badge-name" id="badge-name">
+      <p>{{ unlockedBadge?.bname }}</p>
+    </div>
+
+    <div
+      *ngIf="puzzlePieces && puzzlePieces.length > 0"
+      [ngStyle]="gridStyles"
+      id="puzzle-container"
+    >
+      <div
+        *ngFor="let piece of puzzlePieces; let i = index"
+        class="puzzle-piece"
+        [id]="'puzzle-piece-' + i"
+      >
+        <img
+          *ngIf="piece && !piece.isPlaced"
+          [src]="piece.src"
+          alt="puzzle-piece"
+          class="piece-image"
+          [ngClass]="{
+            colored: !piece.isTransparent,
+            transparent: piece.isTransparent
+          }"
+        />
+      </div>
+    </div>
+
+    <img
+      id="badge-image"
+      *ngIf="imageVisible && unlockedBadge"
+      [src]="getBadgeImageByBadgeId(unlockedBadge?.bid)"
+      [ngStyle]="getImageStyle(getBadgeImageByBadgeId(unlockedBadge?.bid))"
+      class="rotatable-image active"
+    />
+
+    <button
+      id="right-arrow"
+      class="rotate-button-next"
+      (click)="onNextClick()"
+      *ngIf="filteredBadges.length > 1"
+    >
+      <img src="/assets/arrow-right.png" alt="arrow" />
+    </button>
+
+    <button
+      id="left-arrow"
+      class="rotate-button-back"
+      (click)="onBackClick()"
+      *ngIf="filteredBadges.length > 1"
+    >
+      <img src="/assets/arrow-left.png" alt="arrow" />
+    </button>
+
+    <div
+      class="unlock-icon"
+      id="unlock-icon"
+      *ngIf="unlockedBadge?.bstatus === 'Assigned'"
+    >
+      <img class="lock-img" src="/assets/padlock.png" />
+      <div class="unlock-text" id="unlock-text">Yet to be unlocked</div>
+    </div>
+
+    <div class="unlock" id="unlock-action" *ngIf="unlockedBadge?.bstatus === 'Assigned'">
+      <button class="unlock-button" (click)="unlockPopup()">Unlock Now</button>
+    </div>
+  </div>
+
+  <div
+    class="indexing-class"
+    id="indexing-class"
+    *ngIf="!isRewardDetailsVisible && filteredBadges.length > 0"
+  >
+    <p id="badge-index">{{ activeIndex + 1 }}/{{ getUpcomingBadgeCount('assigned') }}</p>
+  </div>
+</div>

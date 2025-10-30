@@ -1,0 +1,101 @@
+.section-1{
+  /* background-color: red; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 30vw;
+  padding: 10px;
+}
+
+#reward-container{
+  display: flex;
+  /* background-color: green; */
+   gap: 0.2rem;
+  /* width: 100%; */
+  /* height: 100px; */
+  cursor: pointer;
+}
+
+.reward-count{
+  border: 1px solid #AD7FDD;
+  font-family: "Exo 2";
+  font-weight: 700;
+  font-size: 14px;
+  color:#AD7FDD;
+  background-color: #AD7FDD33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 39px;
+  border-radius: 30px;
+}
+
+#medal-container{
+  display: flex;
+  /* background-color: blue; */
+   gap: 0.2rem;
+  /* width: 100%; */
+  /* height: 100px; */
+}
+#medal-img{
+  /* height: 39px;
+  width: 39px; */
+  cursor: pointer;
+}
+.medal-count{
+  border: 1px solid #CF4E8D;
+  font-family: "Exo 2";
+  font-weight: 700;
+  font-size: 14px;
+  color: #CF4E8D;
+  background-color:#CF4E8D33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 39px;
+  border-radius: 30px;
+}
+
+#shield-container{
+  display: flex;
+  /* background-color: yellow; */
+  gap: 0.2rem;
+  /* width: 100%; */
+  /* height: 100px; */
+}
+
+.shield-count{
+  border: 1px solid #3CAF91;
+  font-family: "Exo 2";
+  font-weight: 700;
+  font-size: 14px;
+  color: #3CAF91;
+  background-color: #3CAF9133;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 39px;
+  border-radius: 30px;
+}
+
+@media screen and (max-width: 1024px) {
+  .section-1{
+    /* width: 80vw; */
+    /* justify-content: space-around; */
+    padding: 0;
+  }
+
+  .reward-count, .medal-count, .shield-count{
+    width: 50px;
+    height: 30px;
+    font-size: 12px;
+    /* border-radius: 8px; */
+  }
+  #reward-container img, #medal-container img, #shield-container img{
+    height: 30px;
+    width: 30px;
+  }
+}

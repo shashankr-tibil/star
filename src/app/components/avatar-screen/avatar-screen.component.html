@@ -1,0 +1,50 @@
+<div class="background-container" id="background-container">
+  <img src="/assets/saturn1.png" alt="saturn1" class="planet planet1" id="planet1-img">
+ 
+  <img src="/assets/venus.png" alt="venus" class="asteroid asteroid1" id="asteroid1-img">
+  <!-- <img src="/assets/comet.png" alt="comet" class="asteroid asteroid2" id="asteroid2-img"> -->
+  <img src="/assets/saturn.png" alt="saturn" class="saturn" id="saturn-img">
+ 
+  <section id="section-container">
+    <span id="section-span"></span>
+  </section>
+
+  <!-- Title -->
+  <h2 class="title" id="select-role-title">Select Your Role</h2>
+
+  <!-- Avatar Cards -->
+  <div class="avatars" id="avatars-container">
+    <div
+      class="avatar-card"
+      id="avatar-card-cosmonaut"
+      (click)="cosmonautNavigate('Cosmonaut')"
+      (mouseover)="hoveredAvatar = 'Cosmonaut'"
+      (mouseout)="hoveredAvatar = ''"
+    >
+      <img src="/assets/cosmonaut.png" alt="Astronaut" class="avatar-image" id="cosmonaut-img" />
+      <p [class.hover]="hoveredAvatar === 'Cosmonaut'" id="cosmonaut-label">Cosmonaut</p>
+      <div class="description-card" id="cosmonaut-description">
+        <div class="content" id="cosmonaut-description-content">
+          <p>Explore the TIBIL universe as a fearless explorer!</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Star Images -->
+  <img
+    *ngFor="let star of stars; let i = index"
+    [attr.id]="'star-img-' + i"
+    src="/assets/star.png"
+    alt="stars"
+    class="star-image"
+    [style.left]="star.left"
+    [style.top]="star.top"
+    [style.--star-delay]="star.delay + 's'"
+    [style.--dx]="star.dx + 'px'"
+    [style.--dy]="star.dy + 'px'"
+  />
+</div>
+
+

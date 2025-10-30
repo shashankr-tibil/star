@@ -1,0 +1,15 @@
+<div class="footer" id="footer">
+   <div id="learning-container">
+    <img class="learn" id="learn-img" src="assets/learning.png" alt="learning" />
+    <div class="learn-count" id="learn-count">{{ learningCoins }}</div>
+  </div>
+  <div id="earning-container">
+    <img class="earn" id="earn-img" src="assets/earning.png" alt="earning" />
+    <div class="earn-count" id="earn-count">{{ coinService.earningCoins$ | async }}</div>
+  </div>
+  <div id="contribution-container">
+    <img class="contri" id="contri-img" src="assets/contribution.png" alt="contribution" />
+    <div class="contri-count" id="contri-count">{{ coinService.contributionCoins$ | async }}</div>
+  </div>
+ 
+</div>
