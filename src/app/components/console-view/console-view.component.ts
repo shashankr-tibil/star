@@ -263,7 +263,7 @@ export class ConsoleViewComponent implements OnInit {
   }
 
   isGoldenStar(index: number, step: any): boolean {
-    console.log('active step is ', step);
+    // console.log('active step is ', step);
 
     if (index === step) return true;
 

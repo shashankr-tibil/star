@@ -1,9 +1,10 @@
-<!-- Header Section -->
+<!-- <div class="main"> -->
+  <!-- Header Section -->
 <div class="main" id="main-container">
   <div class="header" id="header-container">
-    <div class="header-text" id="header-text-container">
+    <span class="header-text" id="header-text-container">
       Completed Missions
-      </div>
+      </span>
       
     <div class="filter-container" id="filter-container">
       <select id="filter-select" (change)="applyFilter($event)">
@@ -17,7 +18,16 @@
  <!-- loading section -->
    <div *ngIf="isLoading"><app-loader></app-loader></div>
 
-
+<div class="silver-background-parent">
+   <button
+        id="left-arrow"
+        class="rotate-button-back"
+        *ngIf="completedBadges.length > 1"
+        (click)="onBackClick()"
+      >
+        <img src="/assets/arrow-left.png" alt="Previous Arrow" />
+      </button>
+  
   <div class="index-alignment" id="index-alignment">
     <div
       class="silver-background"
@@ -25,22 +35,20 @@
       *ngIf="completedBadges.length > 0 && !isRewardDetailsVisible && showBadgeDetails && !isLoading"
     >
       <!-- Background circle image -->
-      <img src="/assets/badgebackground.png" class="back-img" id="background-image" alt="Badge Background" />
+      <!-- <img src="/assets/badgebackground.png" class="back-img" id="background-image" alt="Badge Background" /> -->
 
       <div class="badge-code" id="badge-code">
         <p>{{ completedBadges[activeIndex]?.bcode }}</p>
       </div>
 
-      <div class="time" id="time-container">
+      <!-- <div class="time" id="time-container"> -->
         <p class="date" id="badge-date">
           Completed At:
           {{ completedBadges[activeIndex]?.unlocked_at | date : "dd MMM yyyy" }}
         </p>
-      </div>
+      <!-- </div> -->
 
-      <div class="badge-name" id="badge-name">
-        <p>{{ completedBadges[activeIndex]?.bname }}</p>
-      </div>
+     
 
       <!-- Puzzle Pieces for Completed Badges -->
       <ng-container *ngIf="getPuzzlePiecesForActiveImage() as activeData">
@@ -64,7 +72,13 @@
           </div>
 
 
-          <div class="journey-container" id="journey-container">
+         
+        </div>
+      </ng-container>
+       <div class="badge-name" id="badge-name">
+        <p>{{ completedBadges[activeIndex]?.bname }}</p>
+      </div>
+      <div class="journey-container" id="journey-container">
               <div class="progressbar"></div>
               <p>100% Completed</p>
             <button
@@ -75,27 +89,11 @@
               View my journey
             </button>
           </div>
-        </div>
-      </ng-container>
 
       <!-- Navigation Arrows -->
-      <button
-        id="right-arrow"
-        class="rotate-button-next"
-        *ngIf="completedBadges.length > 1"
-        (click)="onNextClick()"
-      >
-        <img src="/assets/arrow-right.png" alt="Next Arrow" />
-      </button>
+      
 
-      <button
-        id="left-arrow"
-        class="rotate-button-back"
-        *ngIf="completedBadges.length > 1"
-        (click)="onBackClick()"
-      >
-        <img src="/assets/arrow-left.png" alt="Previous Arrow" />
-      </button>
+      
     </div>
 
     <div
@@ -106,6 +104,17 @@
       <p>{{ activeIndex + 1 }}/{{ completedBadges.length }}</p>
     </div>
   </div>
+ 
+  <button
+        id="right-arrow"
+        class="rotate-button-next"
+        *ngIf="completedBadges.length > 1"
+        (click)="onNextClick()"
+      >
+        <img src="/assets/arrow-right.png" alt="Next Arrow" />
+      </button>
+
+</div>
 
   <!-- Show a message when no completed badges exist -->
   <div
@@ -133,3 +142,4 @@
     ></app-badge-details-popup>
   </div> -->
 </div>
+<!-- </div> -->

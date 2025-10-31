@@ -1,4 +1,24 @@
-<div class="popup-overlay" id="popup-overlay">
+
+<div class="prof">
+  <img [src]="profileImage" alt="" (click)="viewDropDown()">
+</div>
+<div class="drop-down" *ngIf="isDropDownVisisble">
+  <div (click)="ViewProfile()"><img src="assets/profile-icon.png" alt="">  profile</div>
+  <div (click)="logoutConfirm()"> <img src="assets/logout-icon.png" alt="">Logout</div>
+</div>
+
+<div class="logout-confirmation" id="logout-confirmation-popup" *ngIf="isLogoutVisible">
+  <div class="popup-content" id="logout-popup-content">
+    <p>Are you sure you want to log out?</p>
+    
+   <div class="buttons">
+     <button (click)="cancelLogout()" class="cancel-button" id="logout-cancel-button">Cancel</button>
+    <button (click)="logout()"  class="confirm-button" id="logout-confirm-button">Logout</button>
+   </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup-overlay" *ngIf="IsProfileVisible">
   <div class="popup-content" id="popup-content">
     <div class="popup-header" id="popup-header">
       <button class="close-btn" (click)="close()" id="popup-close-btn">×</button>
@@ -25,7 +45,7 @@
 
       <div class="profile-picture" id="profile-picture">
         <img
-          [src]="profileImage ? profileImage : '/assets/cosmonaut.png'"
+          [src]="tempurl||profileImage? tempurl||profileImage : '/assets/cosmonaut.png'"
           alt="Profile Picture"
           id="profile-img"
         />
@@ -33,13 +53,13 @@
 
       <div class="profile-info" id="profile-info">
         <p class="employee_id" id="employee-name">
-          {{ profileData?.name || "Name not available" }}
+          {{ userData?.uname || "Name not available" }}
         </p>
       </div>
 
       <div class="profile-details" id="profile-details">
         <p id="email-text">
-          <strong>{{ profileData?.email || "Email not available" }}</strong>
+          <strong>{{ userData?.email || "Email not available" }}</strong>
         </p>
         <p id="department-text">
           <span class="icon"
@@ -63,7 +83,7 @@
             *ngFor="let avatar of avatarList; let i = index"
             [src]="avatar"
             (click)="selectAvatar(avatar)"
-            [class.selected]="avatar === selectedAvatar"
+            [class.selected]="avatar === profileImage"
             [id]="'avatar-img-' + i"
           />
           <div class="avatar-upload" (click)="triggerFileInput()" id="avatar-upload">
@@ -87,3 +107,6 @@
     </div>
   </div>
 </div>
+
+
+

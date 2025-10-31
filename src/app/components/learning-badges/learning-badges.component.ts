@@ -482,13 +482,13 @@ this.router.navigateByUrl(`home/completed-mission?bid=${badgeId}`);
     const cols = Math.ceil(Math.sqrt(this.puzzlePieces.length));
     const rows = Math.ceil(this.puzzlePieces.length / cols);
     this.gridStyles = {
-      display: 'grid',
+     display: 'grid',
       gridTemplateColumns: `repeat(${cols}, 1fr)`,
       gridTemplateRows: `repeat(${rows}, 1fr)`,
       gap: '3px',
-      position: 'absolute',
-      width: '50%',
-      left: '26%',
+      // position: 'absolute',
+      width: '160px',
+      left: '23%',
       top: '20%',
       
     };

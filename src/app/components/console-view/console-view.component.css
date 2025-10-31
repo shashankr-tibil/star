@@ -4,6 +4,7 @@
   flex-direction: column;
   /* justify-content: ; */
   height: 100%;
+  position: relative;
 }
 .header-text-container{
   /* background-color: blue; */
@@ -174,6 +175,7 @@
   justify-content: space-between;
   position: relative;
   /* padding: 0 20px; */
+  z-index: 0;
 }
 
 .step-item {
@@ -182,7 +184,7 @@
   align-items: center;
   flex-shrink: 0;
   position: relative;
-  z-index: 2;
+  z-index: 0;
 }
 
 .step-icon {
@@ -200,7 +202,7 @@
   border-radius: 50%;
   background: white;
   position: relative;
-  z-index: 3;
+  z-index: 0;
 }
 
 .step-name {
@@ -220,7 +222,7 @@
   margin: 0 -45px;
   position: relative;
   top: -14px;
-  z-index: 1;
+  z-index: 0;
   min-width: 30px;
   overflow: hidden;
 }

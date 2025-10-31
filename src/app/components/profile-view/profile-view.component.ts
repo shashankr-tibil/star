@@ -7,6 +7,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import { GlobalserviceService } from '../../services/globalservice/globalservice.service';
+import { environment } from '../../../environments/environment';
+import { KeycloakService } from 'keycloak-angular';
 
 @Component({
   selector: 'app-profile-view',
@@ -21,7 +23,7 @@ export class ProfileViewComponent {
   isEditProfileVisible = false;
   selectedAvatar: any = '';
   uploadedImage: string | ArrayBuffer | null | any = null;
-  profileImage: any = null;
+  profileImage: any = 'assets/avatar-2.png';
   @ViewChild('fileInput') fileInput: any;
   uid: string = '';
   avatarList: string[] = [
@@ -32,17 +34,32 @@ export class ProfileViewComponent {
     'assets/avatar-5.png',
   ];
 
+  userData: any;
+
+  IsProfileVisible: boolean = false;
+  isDropDownVisisble: boolean = false;
+  isLogoutVisible: boolean = false;
+  tempurl: string = '';
+
   ngOnInit() {
     const res = this.getUserProfile();
+    this.userData = res;
     if (res.uid) {
       this.uid = res.uid;
     }
     console.log('🟢 Received Profile Data:', this.profileData);
     this.getImage();
   }
-  constructor(private globalService: GlobalserviceService) {}
+  constructor(
+    private globalService: GlobalserviceService,
+    private keycloakService: KeycloakService
+  ) {}
   getUserProfile() {
     const userProfileStr = localStorage.getItem('userProfile');
+    console.log("works");
+    
+    console.log(userProfileStr);
+    
     if (userProfileStr) {
       return JSON.parse(userProfileStr);
     }
@@ -50,6 +67,8 @@ export class ProfileViewComponent {
   }
   close() {
     this.closePopup.emit();
+    this.IsProfileVisible = false;
+     this.isEditProfileVisible = false;
   }
 
   openEditProfilePopup() {
@@ -58,6 +77,7 @@ export class ProfileViewComponent {
 
   closeEditProfilePopup() {
     this.isEditProfileVisible = false;
+    this.tempurl = '';
   }
 
   selectAvatar(avatarUrl: string) {
@@ -73,7 +93,9 @@ export class ProfileViewComponent {
 
         
         this.uploadedImage = file; // Treat like uploaded raw file
-        this.profileImage = avatarUrl; // Optional: store for UI highlight
+        this.selectedAvatar = avatarUrl; // Update preview
+        this.tempurl=avatarUrl;
+  
 
         console.log('🎯 Prepared avatar image as raw file:', file);
       })
@@ -109,6 +131,13 @@ export class ProfileViewComponent {
     // Case 1: User uploaded a new file (send raw file)
     if (this.uploadedImage instanceof File) { 
       // const fileName = this.uploadedImage.name;
+      console.log("working------>");
+      
+     console.log(this.uploadedImage);
+     this.profileData= this.uploadedImage.name;
+     console.log(this.uploadedImage.name);
+     this.profileImage=this.selectedAvatar
+     
      
       const fileName = this.uploadedImage.name;
     // this.updateUserImageInLocalStorage(fileName); // ✅ Save filename to user.image
@@ -127,5 +156,27 @@ export class ProfileViewComponent {
     } catch (error) {
       console.log('something went wrong', error);
     }
+  }
+
+  viewDropDown():void{
+    // this.IsProfileVisible = !this.IsProfileVisible;
+    this.isDropDownVisisble = !this.isDropDownVisisble;
+  }
+  ViewProfile():void{
+    this.IsProfileVisible = true;
+    this.isDropDownVisisble = false;
+  }
+
+
+  logoutConfirm():void{
+    this.isLogoutVisible = true;
+    this.isDropDownVisisble = false;
+  }
+  cancelLogout():void{
+    this.isLogoutVisible = false;
+  }
+  logout():void{
+    this.isLogoutVisible = false;
+  this.keycloakService.logout(environment.logoutRedirectUrl);
   }
 }

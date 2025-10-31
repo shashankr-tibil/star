@@ -524,18 +524,19 @@ cursor: pointer;
 
 
 .container{
-  position: fixed;       
+  /* position: fixed;        */
   top: 45%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  height: 76vh;
+  /* transform: translate(-50%, -50%); */
+  width: 100%;
+  height: 100%;
+  /* background-color: #12004B; */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* justify-content: center; */
   align-items: center;
-  gap: 20px;
-  box-sizing: border-box;
+  gap: 1px;
+  /* box-sizing: border-box; */
 }
 
 
@@ -620,8 +621,8 @@ justify-content: space-between;
 
 #puzzle-grid{
   display: flex;
-  width: 450px;
-  height: 450px;
+  width: 350px;
+  height: 350px;
   gap: 0;
 }
 
@@ -660,6 +661,7 @@ filter: none;
 .back-button-container{
   position: relative;
   left: 10%;
+  top: -80%;
 }
 
 .back-button-container button{
