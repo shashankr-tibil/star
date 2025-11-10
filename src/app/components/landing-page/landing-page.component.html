@@ -1,10 +1,9 @@
 <div id="body">
-
     <!-- left border with screw -->
     <section class="sec1">
         <div class="parent">
             <div class="child1">
-                <!-- <img class="img1" src="/assets/screw.png" alt=""> -->
+                <img class="img1" src="/assets/screw.png" alt="">
             </div>
             <div class="child2"></div>
         </div>
@@ -18,36 +17,30 @@
 
     <section class="center">
         <section class="top"></section>
-<div class="prof">
-    <app-profile-view></app-profile-view>
-</div>
-
+        <div class="prof">
+            <app-profile-view></app-profile-view>
+        </div>
         <section  class="component-container">
-           <app-mission-button-group>
-    </app-mission-button-group>
+            <app-mission-button-group></app-mission-button-group>
             <div style=" height: 100%;">
-                <!-- <app-child></app-child> -->
                   <router-outlet></router-outlet>
             </div>
         </section>
-
-
-
         <div class="sepcontainer-parent" >
-          <section class="sep-container-right">
-            <div style="display: flex; align-items: center;">
-                 <app-badges-component></app-badges-component>
-            </div>
-            <div style="display: flex;justify-content: space-evenly; align-items: center; padding: 10px;">
+            <section class="sep-container-right">
+                <div style="display: flex; align-items: center;">
+                    <app-badges-component></app-badges-component>
+                </div>
+                <div style="display: flex;justify-content: space-evenly; align-items: center; padding: 10px;">
                    <app-coins-display></app-coins-display>
-            </div>
+                </div>
             </section>
-            </div>
+        </div>
 
         <section class="center-child">
             <div></div>
             <div>
-              <app-smiley-meter></app-smiley-meter>
+                <app-smiley-meter></app-smiley-meter>
             </div>
             <div></div>
         </section>
@@ -60,7 +53,7 @@
     <section class="sec2">
         <div class="sec-parent">
             <div class="sec-child1">
-                <!-- <img id="img2" src="/assets/screw.png" alt=""> -->
+                <img id="img2" src="/assets/screw.png" alt="">
             </div>
             <div class="sec-child2"></div>
         </div>

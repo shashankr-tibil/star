@@ -15,7 +15,7 @@ export interface FunctionData {
   providedIn: 'root',
 })
 export class FunctionsService {
-  private apiUrl = 'http://localhost:3000/functions'; // Replace with your API endpoint
+  private apiUrl = 'http://localhost:3000/functions';
 
   constructor(private http: HttpClient) {}
 

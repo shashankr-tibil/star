@@ -9,6 +9,7 @@
 }
 
 .header-text{
+  text-align: center;
   width: 20%;
   background-color: #03033E;
     color: white;
@@ -361,6 +362,16 @@ opacity: 0;
 
 }
 
+.sec-main{
+  height: 100%;
+  width: 80%;
+  /* background-color: #0a0a0a; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 
 
 
@@ -404,9 +415,11 @@ opacity: 0;
 
 
 .silver-background-parent{
-  background-color: red;
+  /* background-color: red; */
   width: 100%;
  display: flex;
  /* grid-template-rows: repeat(3,1fr); */
  justify-content: space-around;
 }
+
+

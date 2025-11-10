@@ -1,4 +1,4 @@
-<div
+<!-- <div
   class="progress-container"
   id="progress-container"
   *ngIf="
@@ -12,7 +12,7 @@
   <span class="progress-text" id="progress-text">
     Your next mission is ready – get started now!
   </span>
-</div>
+</div> -->
 
 <div
   class="badge-message"
@@ -73,18 +73,34 @@
       unlockedBadge?.bstatus === 'In Progress')&& !isLoading
   "
 >
+
+<div
+  class="progress-container"
+  id="progress-container"
+  *ngIf="
+    !isRewardDetailsVisible &&
+    filteredBadges.length > 0 &&
+    (unlockedBadge?.bstatus === 'Assigned' ||
+      unlockedBadge?.bstatus === 'unlocked' ||
+      unlockedBadge?.bstatus === 'In Progress')
+  "
+>
+  <span class="progress-text" id="progress-text">
+    Your next mission is ready – get started now!
+  </span>
+</div>
+
   <div class="silver-background" id="silver-background">
-    <img src="/assets/badgebackground.png" class="back-img" id="badge-background" />
+    <!-- <img src="/assets/badgebackground.png" class="back-img" id="badge-background" /> -->
 
     <div class="badge-code" id="badge-code">
       <p>{{ unlockedBadge?.bcode }}</p>
     </div>
 
-    <div class="badge-name" id="badge-name">
-      <p>{{ unlockedBadge?.bname }}</p>
-    </div>
+   
 
-    <div
+    <div class="card-body">
+      <div
       *ngIf="puzzlePieces && puzzlePieces.length > 0"
       [ngStyle]="gridStyles"
       id="puzzle-container"
@@ -132,6 +148,9 @@
     >
       <img src="/assets/arrow-left.png" alt="arrow" />
     </button>
+     <div class="badge-name" id="badge-name">
+      <p>{{ unlockedBadge?.bname }}</p>
+    </div>
 
     <div
       class="unlock-icon"
@@ -146,6 +165,7 @@
       <button class="unlock-button" (click)="unlockPopup()">Unlock Now</button>
     </div>
   </div>
+    </div>
 
   <div
     class="indexing-class"

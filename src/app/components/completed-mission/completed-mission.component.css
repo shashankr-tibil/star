@@ -527,7 +527,7 @@ cursor: pointer;
   /* position: fixed;        */
   top: 45%;
   left: 50%;
-  /* transform: translate(-50%, -50%); */
+  /* transform: translate(-10%); */
   width: 100%;
   height: 100%;
   /* background-color: #12004B; */
@@ -537,6 +537,19 @@ cursor: pointer;
   align-items: center;
   gap: 1px;
   /* box-sizing: border-box; */
+}
+
+.sep-container{
+  margin-right: 190px;
+  width: 80%;
+  height: 100% ;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  /* gap: px; */
+  /* margin-top: 20px; */
 }
 
 

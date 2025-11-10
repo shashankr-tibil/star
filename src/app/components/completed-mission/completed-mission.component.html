@@ -1,5 +1,5 @@
-<div *ngIf="showCertificatePopUp" class="overlayforcertificatepopup"  >
-   <div  class="certificatePopUp" >
+<div *ngIf="showCertificatePopUp" class="overlayforcertificatepopup" (click)="closeCertificatePopup()" >
+   <div  class="certificatePopUp" (click)="$event.stopPropagation()" >
    <div class="certificatePopupHeader">
     <h3>{{title}} </h3>
      <div (click)="closeCertificatePopup()"  class="imagclose">
@@ -11,8 +11,8 @@
   </div>
 </div>
 
-<div *ngIf="showPopup1" class="popup-overlayer" id="popup-overlayer">
-  <div class="popup-container" id="popup-container">
+<div *ngIf="showPopup1" class="popup-overlayer" id="popup-overlayer" (click)="close()">
+  <div class="popup-container" id="popup-container" (click)="$event.stopPropagation()">
     <div class="popup-header" id="popup-title-name">
       <h2 class="popup-title" id="popup-title">
         {{ selectedQuestName || "Loading..." }}
@@ -120,6 +120,7 @@
 </div>
 
 <div class="container" >
+  <div class="sep-container">
   <div class="progress-container" id="progress-container">
   <p class="progress-text" id="progress-text">
     {{ getQuestCompletionStatus().completed }}/{{
@@ -180,6 +181,7 @@
 
 <div class="badges-name" id="badges-name">
   <p id="badges-name-text">{{ badge[0].bname || "Loading..." }} </p>
+</div>
 </div>
 </div>
 

@@ -17,8 +17,8 @@
 .popup-content{
   position: relative;
   background-color: #12004B;
-  height: 729px;
-  width: 590px;
+  height: 90vh;
+  width: 500px;
   padding: 26px 38px 26px 38px;
   display: flex;
   gap: 30px;

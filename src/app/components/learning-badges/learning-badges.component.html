@@ -1,6 +1,8 @@
 <!-- <div class="main"> -->
   <!-- Header Section -->
 <div class="main" id="main-container">
+  <div class="sec-main">
+  
   <div class="header" id="header-container">
     <span class="header-text" id="header-text-container">
       Completed Missions
@@ -131,15 +133,5 @@
     id="badge-footer"
     *ngIf="completedBadges.length > 0 && !isRewardDetailsVisible && showBadgeDetails"
   ></div>
-
-  <!-- Badge Journey Popup -->
-  <!-- <div class="showMyjourney" id="popup-container" *ngIf="isPopupActive">
-    <app-badge-details-popup
-      [badge]="completedBadges[activeIndex]"
-      [uid]="latestUid"
-      [quests]="medalQuests"
-      (close)="isPopupActive = false"
-    ></app-badge-details-popup>
-  </div> -->
+  </div>
 </div>
-<!-- </div> -->
