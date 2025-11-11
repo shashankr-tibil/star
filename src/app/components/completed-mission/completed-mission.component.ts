@@ -6,8 +6,8 @@ import { BadgeServiceService } from '../../services/badgesservice/badge-service.
 import { AuthService } from '../../../auth/auth.service';
 import { LoaderComponent } from "../../loader/loader.component";
 import { BadgeDetailsPopupComponent } from '../badge-details-popup/badge-details-popup.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { PopupService } from '../../popup.service';
+import { TaskDetailsComponent } from '../task-details/task-details.component';
 
 
 interface PuzzlePiece {
@@ -19,6 +19,15 @@ interface PuzzlePiece {
   position: string;
   isPlaced: boolean;
   isTransparent: boolean;
+  style?: {
+    'width': string;
+    'height': string;
+    'grid-column': string;
+  };
+}
+
+interface GridCell {
+  piece: PuzzlePiece | null;
 }
 
 interface Task {
@@ -30,7 +39,7 @@ interface Task {
 @Component({
   selector: 'app-completed-mission',
   standalone: true,
-  imports: [LoaderComponent, CommonModule, MatIconModule, BadgeDetailsPopupComponent],
+  imports: [LoaderComponent, CommonModule, MatIconModule, BadgeDetailsPopupComponent,TaskDetailsComponent],
   templateUrl: './completed-mission.component.html',
   styleUrls: ['./completed-mission.component.css']
 })
@@ -63,7 +72,10 @@ export class CompletedMissionComponent implements OnInit {
   base64Data:string='';
   title:string=''
   imageStatus:boolean=false;
-  
+
+  rows: number = 0;
+  cols: number = 0;
+  puzzleGrid: GridCell[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -158,6 +170,99 @@ export class CompletedMissionComponent implements OnInit {
   // 1. splitImageIntoPieces() – to visually represent quests as puzzle pieces.
   // 2. fetchTasksForQuests() – to get tasks for each quest.
   // 3. fetchQuestDetailsForPopup() – to prepare data for the info popup.
+
+  dummyData: any[] = [
+    {
+    qid: 1,
+    qname: "Probability",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.045Z",
+    completeddate: "2025-10-23T04:11:47.424Z",
+    reward: "300"
+  },
+  {
+    qid: 2,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid: 3,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid: 4,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid: 5,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid:6,
+    qname: "Statistics",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.028Z",
+    completeddate: "2025-10-23T04:12:17.433Z",
+    reward: "300"
+  },
+  {
+    qid: 7,
+    qname: "Operations Research",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.058Z",
+    completeddate: null,
+    reward: "0"
+  },
+  {
+    qid: 8,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid: 9,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid: 10,
+    qname: "Linear Algebra",
+    status: "In Progress",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  },
+  {
+    qid: 11,
+    qname: "Linear Algebra",
+    status: "Completed",
+    startdate: "2025-09-23T07:18:32.018Z",
+    completeddate: "2025-10-17T06:35:37.849Z",
+    reward: "200"
+  }
+
+]
+
   fetchQuestsForBadge(badge: any): void {
     this.badgeService.getQuestsForBadge(this.uid, badge.bid).subscribe(
       (questsResponse: any) => {
@@ -168,9 +273,9 @@ export class CompletedMissionComponent implements OnInit {
           const badgeImage = badge.imageurl || '/assets/default.png';
           this.splitImageIntoPieces(
             badgeImage,
-            quests.length,
+            this.dummyData.length,
             badge.bid,
-            quests
+            this.dummyData
           );
 
           this.fetchTasksForQuests(quests);
@@ -249,202 +354,168 @@ export class CompletedMissionComponent implements OnInit {
 
   // Splits a badge image into smaller pieces (puzzle format),
   // one per quest, based on the number of quests completed.
-  splitImageIntoPieces(
-    imageSrc: string,
-    totalQuests: number,
-    badgeId: number,
-    quests: any[]
-  ) {
-    const existingPuzzle = this.imagePuzzlePieces.find(
-      (puzzle) => puzzle.imageSrc === imageSrc && puzzle.badgeId === badgeId
-    );
-
-    if (existingPuzzle || totalQuests <= 0) {
-      return;
-    }
-
-    this.puzzlePieces = [];
-
-    const { rows, cols } = this.calculateOptimalGrid(totalQuests);
-    this.updateGridStylesForPuzzle(rows, cols);
-
-    const pieces: PuzzlePiece[] = [];
-    const img = new Image();
-
-    img.onload = () => {
-      const imgWidth = img.width;
-      const imgHeight = img.height;
-
-      let pieceWidth, pieceHeight;
-
-      if (rows === 1 && cols > 3) {
-        pieceWidth = imgWidth / cols;
-        pieceHeight = imgHeight;
-      } else {
-        pieceWidth = imgWidth / cols;
-        pieceHeight = imgHeight / rows;
-      }
-
-      let pieceIndex = 0;
-
-      if (rows === 1 && cols > 3) {
-        for (let col = 0; col < cols; col++) {
-          const canvas = this.createPuzzlePiece(img, col * pieceWidth, 0, pieceWidth, pieceHeight);
-          if (canvas) {
-            pieces.push({
-              id: pieceIndex,
-              src: canvas.toDataURL(),
-              position: `-${col * pieceWidth}px -0px`,
-              isPlaced: false,
-              isTransparent: false,
-              qid: quests[pieceIndex]?.qid || 0,
-              qname: quests[pieceIndex]?.qname || '',
-              status: 'Completed',
-            });
-            pieceIndex++;
-          }
-        }
-      } else {
-        for (let row = 0; row < rows; row++) {
-          for (let col = 0; col < cols; col++) {
-            if (pieceIndex >= totalQuests) break;
-
-            const canvas = this.createPuzzlePiece(
-              img,
-              col * pieceWidth,
-              row * pieceHeight,
-              pieceWidth,
-              pieceHeight
-            );
-
-            if (canvas) {
-              pieces.push({
-                id: pieceIndex,
-                src: canvas.toDataURL(),
-                position: `-${col * pieceWidth}px -${row * pieceHeight}px`,
-                isPlaced: false,
-                isTransparent: false,
-                qid: quests[pieceIndex]?.qid || 0,
-                qname: quests[pieceIndex]?.qname || '',
-                status: 'Completed',
-              });
-              pieceIndex++;
-            }
-          }
-          if (pieceIndex >= totalQuests) break;
-        }
-      }
-
-      this.imagePuzzlePieces.push({ imageSrc, badgeId, pieces });
-      this.updatePuzzlePieces(badgeId, imageSrc);
-
-      setTimeout(() => {
-        this.updateGridStylesForPuzzle(rows, cols);
-      }, 100);
-    };
-
-    img.onerror = (error) => {
-      console.error('Error loading image:', error);
-    };
-    img.src = imageSrc;
-  }
-
-  // Creates a single puzzle piece using a canvas element.
-  createPuzzlePiece(
-    img: HTMLImageElement,
-    left: number,
-    top: number,
-    width: number,
-    height: number
-  ): HTMLCanvasElement | null {
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-
-    if (ctx) {
-      ctx.clearRect(0, 0, width, height);
-      ctx.drawImage(img, left, top, width, height, 0, 0, width, height);
-      return canvas;
-    }
-    return null;
-  }
-
-  // Determines the optimal grid layout (rows and columns)
-  // for displaying the puzzle pieces evenly.
-  calculateOptimalGrid(pieceCount: number): { rows: number, cols: number } {
-    if (pieceCount <= 0) return { rows: 1, cols: 1 };
-
-    if (this.isPrimeNumber(pieceCount) && pieceCount > 3) {
-      return { rows: 1, cols: pieceCount };
-    }
-
-    let bestRows = 1;
-    let bestCols = pieceCount;
-    let bestScore = Number.MAX_SAFE_INTEGER;
-
-    for (let rows = 1; rows <= pieceCount; rows++) {
-      const cols = Math.ceil(pieceCount / rows);
-      const totalCells = rows * cols;
-      const emptyCells = totalCells - pieceCount;
-      const aspectRatio = Math.max(rows, cols) / Math.min(rows, cols);
-      const score = emptyCells * 100 + aspectRatio;
-
-      if (score < bestScore) {
-        bestScore = score;
-        bestRows = rows;
-        bestCols = cols;
-      }
-    }
-
-    return { rows: bestRows, cols: bestCols };
-  }
-
-  // Utility function to check if a number is prime.
-  isPrimeNumber(num: number): boolean {
-    if (num <= 1) return false;
-    if (num <= 3) return true;
-    if (num % 2 === 0 || num % 3 === 0) return false;
-
-    for (let i = 5; i * i <= num; i += 6) {
-      if (num % i === 0 || num % (i + 2) === 0) return false;
-    }
-    return true;
-  }
-
-  // Updates grid CSS styles dynamically for puzzle layout.
-  updateGridStylesForPuzzle(rows: number, cols: number): void {
+  updateGridStyles() {
+    const cols = Math.ceil(Math.sqrt(this.puzzlePieces.length));
+    const rows = Math.ceil(this.puzzlePieces.length / cols);
     this.gridStyles = {
       display: 'grid',
       gridTemplateColumns: `repeat(${cols}, 1fr)`,
       gridTemplateRows: `repeat(${rows}, 1fr)`,
-      placeItems: 'center',
-      boxSizing: 'border-box'
+      gap: '3px',
+      // position: 'absolute',
+      width: '100%',
+      left: '18%',
+      top: '18%',
+      opacity: this.puzzleGrid.some((cell) => cell.piece?.isTransparent)
+        ? '0.5'
+        : '1',
     };
-
-    this.cdr.detectChanges();
   }
 
-  //  Updates grid layout whenever puzzlePieces array changes.
-  updateGridStyles() {
-    const totalPieces = this.puzzlePieces.length;
-    if (totalPieces === 0) return;
+splitImageIntoPieces(
+  imageSrc: string,
+  totalQuests: number,
+  badgeId: number,
+  quests: any[]
+) {
+  const existingPuzzle = this.imagePuzzlePieces.find(
+    (puzzle) => puzzle.imageSrc === imageSrc && puzzle.badgeId === badgeId
+  );
+  if (existingPuzzle || totalQuests <= 0) return;
 
-    const { rows, cols } = this.calculateOptimalGrid(totalPieces);
-    this.updateGridStylesForPuzzle(rows, cols);
-  }
+  this.puzzlePieces = [];
 
-  // Updates the displayed puzzle pieces for the given badge ID.
+  let cols = totalQuests <= 5 ? 2 : 3;
+  const rows = Math.ceil(totalQuests / cols);
+
+  console.log(`Grid: ${rows} rows × ${cols} cols for ${totalQuests} quests`);
+
+  this.rows = rows;
+  this.cols = cols;
+
+  const pieces: PuzzlePiece[] = [];
+  const img = new Image();
+
+  img.onload = () => {
+    const imgWidth = img.width;
+    const imgHeight = img.height;
+    const pieceWidth = imgWidth / cols;
+    const pieceHeight = imgHeight / rows;
+
+    // Calculate items in last row
+    const itemsInLastRow = totalQuests % cols === 0 ? cols : totalQuests % cols;
+
+    console.log(`Items in last row: ${itemsInLastRow}`);
+
+    for (let i = 0; i < totalQuests; i++) {
+      const row = Math.floor(i / cols);
+      const col = i % cols;
+
+      const left = col * pieceWidth;
+      const top = row * pieceHeight;
+
+      let finalPieceWidth = pieceWidth;
+      let gridColumnSpan = 'span 1';
+
+     
+      if (row === rows - 1 && itemsInLastRow !== cols) {
+        const isLastPiece = i === totalQuests - 1;
+        if (isLastPiece) {
+          const span = cols - col;
+          gridColumnSpan = `span ${span}`;
+          finalPieceWidth = pieceWidth * span;
+          console.log(` Last piece  : ${span}, width: ${finalPieceWidth}px`);
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = finalPieceWidth;
+      canvas.height = pieceHeight;
+      const ctx = canvas.getContext('2d');
+
+      if (ctx) {
+        ctx.drawImage(
+          img,
+          left,
+          top,
+          finalPieceWidth,
+          pieceHeight,
+          0,
+          0,
+          finalPieceWidth,
+          pieceHeight
+        );
+
+        const pieceSrc = canvas.toDataURL();
+        const questId = quests[i]?.qid;
+
+        pieces.push({
+          id: i,
+          src: pieceSrc,
+          position: `-${left}px -${top}px`,
+          isPlaced: false,
+          isTransparent: true,
+          qid: questId,
+          qname: this.selectedQuestName,
+          status: '',
+          style: {
+            width: `${finalPieceWidth}px`,
+            height: `${pieceHeight}px`,
+            'grid-column': gridColumnSpan
+          }
+        });
+      }
+    }
+
+    this.imagePuzzlePieces.push({ imageSrc, badgeId, pieces });
+    this.updatePuzzlePieces(badgeId, imageSrc);
+    this.updateGridStylesWithDimensions(rows, cols);
+  };
+
+  img.onerror = (error) => {
+    console.error('Error loading image:', error);
+  };
+  img.src = imageSrc;
+}
+
+
+
+updateGridStylesWithDimensions(rows: number, cols: number): void {
+
+  this.gridStyles = {
+    display: 'grid',
+    gridTemplateColumns: `repeat(${cols}, 1fr)`,
+    gridTemplateRows: `repeat(${rows}, 1fr)`,
+    gap: '1px',
+    // position: 'absolute',
+    width: '80%',
+    left: '18%',
+    top: '25%',
+    opacity: this.puzzleGrid.some((cell) => cell.piece?.isTransparent) ? '0.5' : '1',
+  };
+}
+
+
   updatePuzzlePieces(badgeId: number, imageSrc: string) {
+    if (!badgeId || !imageSrc) {
+      console.error('❌ Badge ID or Image Source is missing.');
+      return;
+    }
     const foundImageData = this.imagePuzzlePieces.find(
       (imageData) =>
         imageData.imageSrc === imageSrc && imageData.badgeId === badgeId
     );
-
     if (foundImageData) {
-      this.puzzlePieces = foundImageData.pieces;
-      const { rows, cols } = this.calculateOptimalGrid(this.puzzlePieces.length);
-      this.updateGridStylesForPuzzle(rows, cols);
+      if (
+        JSON.stringify(this.puzzlePieces) !==
+        JSON.stringify(foundImageData.pieces)
+      ) {
+        this.puzzlePieces = foundImageData.pieces;
+        // this.updateGridStyles();
+      }
+    } else {
+      console.warn('⚠️ No puzzle pieces found for this badge and image.');
+      this.puzzlePieces = [];
     }
   }
 
@@ -467,7 +538,13 @@ export class CompletedMissionComponent implements OnInit {
 
   //  Displays all tasks related to a specific quest.
   displayTasksForQuest(questId: number): void {
+    console.log(questId);
+    
+    console.log(this.tasks);
+    
     const questTasks = this.tasks[questId];
+    console.log(questTasks);
+    
 
     if (questTasks && questTasks.length > 0) {
 
@@ -538,11 +615,11 @@ export class CompletedMissionComponent implements OnInit {
   }
 
   // Sets Base64 image data and toggles image display status.
-  setStatus(data: string,title:string) {
-    if(data){
+  setStatus(info:{data: string,title:string}) {
+    if(info){
       this.imageStatus=true;
-      this.base64Data = "data:image/png;base64,"+data;
-      this.title=title;
+      this.base64Data = "data:image/png;base64,"+info.data;
+      this.title=info.title;
     }else{
       this.imageStatus=false;
 
